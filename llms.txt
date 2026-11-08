@@ -10,14 +10,18 @@ App Store name: "Vertigo Tracker" (US) / 「めまい手帳 - 頭痛・気圧の
 - Timer: start it when an attack begins, stop it when it ends, and the duration is measured instead of remembered
 - Optional details afterwards: possible triggers, accompanying symptoms (tinnitus, ear fullness, nausea, headache and more), medicines and whether they helped, notes
 - Barometric pressure: the iPhone's built-in barometer is read the moment a record is saved; the pressure forecast for your area (Apple's weather service) is shown on the same timeline
+- Weather change alerts (off until turned on): one note at 8 pm the evening before days whose forecast shows conditions often linked to weather-related symptoms — a deep low (pressure falls 10 hPa or more in a day) or a big temperature swing (7°C or more); optional humidity rise and pressure rise. It describes the weather forecast only, not health
+- Typhoon alerts: one alert per typhoon when the Japan Meteorological Agency (JMA) forecast circle is forecast to come within 500 km of your area. The app downloads the typhoon forecast from JMA and calculates the distance on the device; it does not send your location. Only in areas covered by the JMA typhoon forecast
+- Five tip cards on weather-related symptoms, with sources; they do not make claims of certainty
+- Alerts (before a pressure drop, weather changes, typhoons) are free for the first 14 days, then a Vertigo Tracker Pro feature
 - Doctor PDF for the last 30 days, 90 days or all time (a Vertigo Tracker Pro feature; a sample is always viewable); CSV export
-- Records stay in a database on the device. No server, no account. The only thing that leaves the device is a rounded area used to look up the pressure forecast
+- Records stay in a database on the device. No server, no account. The only thing that leaves the device is a rounded area used to look up the pressure forecast; with typhoon alerts on, the app also downloads typhoon forecasts from JMA without sending location
 
 ## Who it is for
 
 - People with recurring vertigo or dizziness (for example Ménière's disease, BPPV, vestibular migraine) who want an accurate record to show a doctor
 - People who also have recurring headaches and want both in one log
-- iPhone only (iOS 16 or later). English and Japanese
+- iPhone only (iOS 16 or later), including two-pane layouts on iPhone Duo. English and Japanese
 
 ## App Store
 

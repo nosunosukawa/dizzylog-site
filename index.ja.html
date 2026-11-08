@@ -3,18 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>めまい手帳 — めまい・頭痛の発作を記録して、受診用PDFにするアプリ（旧名: Rin Sky）</title>
-<meta name="description" content="めまい手帳（旧名: Rin Sky）は、回転性・浮動性・立ちくらみのめまいと頭痛の発作をその場で記録し、受診用のPDFにまとめる iPhone アプリです。記録した瞬間の気圧も残ります。メニエール病・BPPV の記録に。">
+<title>めまい手帳 — めまい・頭痛の発作を記録して、天気の変わり目を前の晩に知るアプリ（旧名: Rin Sky）</title>
+<meta name="description" content="めまい手帳（旧名: Rin Sky）は、回転性・浮動性・立ちくらみのめまいと頭痛の発作をその場で記録し、受診用のPDFにまとめる iPhone アプリです。寒暖差や大きな低気圧の日は前の晩8時に、台風が近づく予報のときも1回お知らせします。メニエール病・BPPV の記録に。">
 <style>
-  /* 第2波「ノートの見開き」。左ページ＝発作の側（記録の画面）、右ページ＝受診の側（渡す紙）。
-     2枚の紙は綴じ目1本で分かれる。読む人は発作の直後か受診の前夜に、気分が悪い状態で開く。
-     だから: 動くものを置かない・繰り返し模様を置かない・彩度で殴らない・絵で語り文を短くする。
-     大きさが変わってよいのは「強さを表す輪」だけ。ページ本体は1pxも傾けない。 */
   :root{
     color-scheme:light dark;
     --paper:#F4F7F9; --margin:#E7EEF3; --rule:#BFD1DC;
     --ink:#12212C; --ink-soft:#46626F; --accent:#1F4E79;
     --data:#6E8A9B; --alarm:#A63A3A; --alarm-bg:#F7E7E5;
+    --card:#FFFFFF;
     --spine:calc(max(0px, (100% - 1080px)/2) + 17rem);
   }
   @media (prefers-color-scheme: dark){
@@ -22,20 +19,19 @@
       --paper:#0C1720; --margin:#14212C; --rule:#2A4A5F;
       --ink:#E6EEF4; --ink-soft:#9CB4C2; --accent:#8CBBE6;
       --data:#7E9BAC; --alarm:#E38A8C; --alarm-bg:#2E1A1C;
+      --card:#172633;
     }
   }
 
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;background:var(--paper)}
   body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",-apple-system,BlinkMacSystemFont,sans-serif;
     font-size:17px;line-height:1.9;-webkit-font-smoothing:antialiased;
     overflow-wrap:break-word;line-break:strict}
-  /* 動くものを1つも書いていない。そのうえで環境側からも明示的に黙らせる */
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
   }
-  /* 見開き: 左ページ(--margin) / 綴じ目(--rule) / 右ページ(--paper)。繰り返し模様は使わない */
   @media (min-width:900px){
     body{background-image:linear-gradient(to right,
       var(--margin) 0 var(--spine),
@@ -43,12 +39,9 @@
       var(--paper) calc(var(--spine) + 1px) 100%)}
   }
 
-  /* 見出しは新聞見出し用の和文ゴシックを指名する。明朝は横画が細く、
-     光過敏のある読者がスマホで見ると滲むので使わない。 */
-  h1,h2,.docttl,.cmp th{
+  h1,h2,.docttl,.cmp th,.cards b{
     font-family:"Toppan Bunkyu Midashi Gothic","Hiragino Sans W6","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
     font-weight:600}
-  /* 等幅は数字と軸ラベルだけ。見出しと本文には一切使わない */
   .num,.ax{font-family:"SF Mono",Menlo,ui-monospace,monospace;font-variant-numeric:tabular-nums}
 
   .sheet{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -65,7 +58,6 @@
   .skip:focus{position:static;display:inline-block;margin:10px 20px;padding:10px 14px;
     background:var(--paper);border:2px solid var(--accent)}
 
-  /* App Store の必須URL。スクロールせずに support とプライバシーへ届く */
   .topbar{background:var(--paper);border-bottom:1px solid var(--rule)}
   .topbar .sheet{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px}
   .brand{font-weight:700;font-size:15px;display:inline-block;padding:12px 0}
@@ -73,12 +65,13 @@
   .topbar a,footer a{display:inline-block;padding:12px 0;text-decoration:none}
   .topbar a:hover,footer a:hover{text-decoration:underline}
 
-  h1{margin:0;font-size:clamp(22px,5.4vw,27px);line-height:1.45;max-width:15em}
-  h2{margin:16px 0 6px;font-size:clamp(19px,3.4vw,21px);line-height:1.5;max-width:17em}
+  h1{margin:0;font-size:clamp(22px,5.4vw,27px);line-height:1.45;max-width:15em;text-wrap:balance}
+  h2{margin:16px 0 6px;font-size:clamp(19px,3.4vw,21px);line-height:1.5;max-width:17em;text-wrap:balance}
   .lead{margin-top:14px;font-size:17px;max-width:25em}
   .kicker{font-size:13px;letter-spacing:.06em;color:var(--ink-soft);margin:0 0 10px;max-width:none}
+  .new{display:inline-block;margin-left:8px;padding:0 6px;border:1px solid var(--accent);
+    color:var(--accent);font-size:11.5px;letter-spacing:.04em;line-height:1.6;vertical-align:1px}
 
-  /* 節。綴じ目を横切る24pxの目盛で始まる。全幅の区切り線は引かない */
   .row{position:relative;padding:34px 0}
   .row::before{content:"";position:absolute;top:0;left:-12px;width:24px;height:2px;
     background:var(--accent)}
@@ -92,8 +85,18 @@
   .fig svg{display:block;width:100%;height:auto;max-width:560px}
   .shot{margin-top:22px}
 
-  /* 受診用PDFの誌面。実機写真ではなくHTMLで組む（390pxでも文字が読める・0KB） */
-  .doc{margin-top:24px}
+  .notice{margin-top:24px}
+  .nbox{display:flex;gap:11px;align-items:flex-start;max-width:23em;padding:12px 14px 13px;
+    border-radius:18px;background:var(--card);border:1px solid var(--rule)}
+  .nbox img{flex:none;width:30px;height:30px;border-radius:7px;margin-top:2px}
+  .nbox div{min-width:0;flex:1}
+  .nhead{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;line-height:1.5;
+    color:var(--ink-soft);max-width:none}
+  .nbox b{display:block;font-size:15px;line-height:1.5;margin-top:1px}
+  .nbody{font-size:14.5px;line-height:1.6;max-width:none;margin-top:1px}
+  .nbox + .nbox{margin-top:8px}
+
+  .doc{margin-top:22px}
   .docsheet{border:1px solid var(--accent);background:var(--paper);padding:16px 16px 14px;
     max-width:34em}
   .docttl{font-size:16px;margin:0}
@@ -113,13 +116,34 @@
   .docfoot{font-size:12.5px;line-height:1.65;color:var(--ink-soft);margin-top:12px;
     padding-top:10px;border-top:1px solid var(--rule);max-width:none}
 
-  /* 無料 / Pro の対比。箱を作らず罫だけ */
   table.cmp{width:100%;border-collapse:collapse;font-size:15.5px;max-width:34em}
   .cmp th{text-align:left;font-size:13.5px;padding:0 10px 6px 0;
     border-bottom:2px solid var(--accent);width:50%}
   .cmp td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top;
     line-height:1.55}
   .cmp th:last-child,.cmp td:last-child{padding-right:0}
+  .cmp .num{white-space:nowrap}
+  .cmp tr.weak td{color:var(--ink-soft)}
+  .tnote{font-size:14px;line-height:1.7;color:var(--ink-soft);margin-top:10px;max-width:30em}
+
+  ol.cards{list-style:none;margin:6px 0 0;padding:0;max-width:30em;counter-reset:c}
+  .cards li{counter-increment:c;display:grid;grid-template-columns:2.2em 1fr;gap:0 10px;
+    padding:11px 0;border-bottom:1px solid var(--rule)}
+  .cards li::before{content:counter(c);font-family:"SF Mono",Menlo,ui-monospace,monospace;
+    font-size:13px;color:var(--accent);padding-top:3px}
+  .cards b{display:block;font-size:16px;line-height:1.5}
+  .cards span{display:block;font-size:14.5px;line-height:1.65;color:var(--ink-soft)}
+  .cards small{display:block;font-size:12.5px;line-height:1.6;color:var(--ink-soft);margin-top:2px}
+  .cards small a{font-weight:400}
+
+  .maker{display:flex;gap:18px;align-items:flex-start;margin-top:4px;max-width:34em}
+  .maker img{flex:none;width:84px;height:84px;border-radius:50%;border:1px solid var(--rule)}
+  .maker{flex-wrap:wrap}
+  .maker div{min-width:0;flex:1 1 16em}
+  .sign{font-size:14.5px;color:var(--ink-soft);margin-top:10px}
+  ul.promises{margin:16px 0 0;padding-left:1.2em;max-width:30em}
+  .promises li{margin-top:4px}
+  .promises li::marker{color:var(--accent)}
 
   .alarm{border-left:5px solid var(--alarm);background:var(--alarm-bg);padding:18px 20px}
   .alarm p,.alarm ul{max-width:30em}
@@ -133,7 +157,6 @@
   footer .sheet{display:flex;flex-wrap:wrap;gap:0 16px}
   footer span{padding:12px 0;display:inline-block}
 
-  /* 広い画面: 左ページに目次語・注記・実機写真、右ページに見出しと大きい絵 */
   @media (min-width:900px){
     .sheet{padding:0}
     .row,.hero{border-left:0;padding-left:0;margin-left:0;
@@ -142,37 +165,35 @@
     .row > .kicker,.row > .railnote,.hero > .shot{
       grid-column:1;padding-left:0;padding-right:26px;text-align:right}
     .row > .kicker{grid-row:1}
-    .row > .railnote{grid-row:2}
-    .hero > .shot{grid-row:1/span 3;margin-top:6px}
+    .row > .railnote{grid-row:2/span 6;align-self:start}
+    .hero{grid-template-rows:repeat(4,auto) 1fr}
+    .hero > .shot{grid-row:1/span 5;margin-top:6px}
     .hero > .shot img{margin-left:auto}
     .hero > .shot figcaption{margin-left:auto}
     .row::before{left:calc(17rem - 12px)}
+    .row > ul.promises{padding-left:calc(30px + 1.2em)}
     .railnote{font-size:14.5px;line-height:1.7;color:var(--ink-soft);max-width:none}
     .help .sheet,footer .sheet,.topbar .sheet{padding:0 20px}
   }
   @media (max-width:899px){
     .railnote{font-size:15px;color:var(--ink-soft);margin-top:12px}
   }
-  /* App Store へのリンク（2026-10-10）。塗りの箱にはしない——このページは彩度で殴らない。
-     罫と同じ考え方で、2pxの枠だけで「押せる」ことを示す */
   .getapp{display:inline-flex;align-items:center;min-height:48px;margin-top:20px;
     padding:10px 20px;border:2px solid var(--accent);color:var(--accent);
     font-size:16px;font-weight:600;text-decoration:none}
   .getapp:hover{text-decoration:underline}
   .getnote{margin-top:8px;font-size:13.5px;color:var(--ink-soft);max-width:none}
   .help .getapp{margin:0 0 14px}
-  /* よくある質問。問いは見出し、答えは本文。箱は作らない */
   .faq h3{margin:22px 0 4px;font-size:17px;line-height:1.55;font-weight:600;max-width:28em}
   .faq h3:first-child{margin-top:4px}
   .faq p{max-width:30em}
 </style>
-<meta property="og:title" content="めまい手帳 — 発作を3タップで記録して、受診用PDFに">
-<meta property="og:description" content="回転性・浮動性・立ちくらみの発作を、起きたその場で記録。受診のときは1つのPDFにまとめて渡せます。">
+<meta property="og:title" content="めまい手帳 — 発作はその場で記録。天気の変わり目は前の晩に。">
+<meta property="og:description" content="回転性・浮動性・立ちくらみと頭痛の発作を、起きたその場で記録。寒暖差や大きな低気圧の日は前の晩8時にお知らせ。受診のときは1つのPDFにまとめて渡せます。">
 <meta property="og:url" content="https://nosunosukawa.github.io/dizzylog-site/index.ja.html">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://nosunosukawa.github.io/dizzylog-site/index.ja.html">
 <meta name="apple-itunes-app" content="app-id=6799015322">
-<!-- 構造化データ（2026-10-10）。価格・評価・会社名は入れない。FAQPage は下の「よくある質問」と同じ文面にする -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -180,7 +201,7 @@
  "name": "めまい手帳",
  "operatingSystem": "iOS",
  "applicationCategory": "MedicalApplication",
- "description": "めまい（回転性・浮動性・立ちくらみ）と頭痛の発作をその場で記録し、受診用のPDFにまとめる iPhone アプリ。記録した瞬間の気圧を iPhone のセンサーで残し、気圧の予報と同じ時間軸に並べられます。記録は端末の中だけに保存し、アカウントは不要。旧名: Rin Sky。",
+ "description": "めまい（回転性・浮動性・立ちくらみ）と頭痛の発作をその場で記録し、受診用のPDFにまとめる iPhone アプリ。記録した瞬間の気圧を iPhone のセンサーで残し、気圧の予報と同じ時間軸に並べられます。寒暖差や大きな低気圧など、気象病が起きやすいと言われる条件の日は前の晩8時に、気象庁の台風予報の予報円が近くにかかる予報のときも1回お知らせします。知らせるのは天気の予報で、体調の予測はしません。記録は端末の中だけに保存し、アカウントは不要。旧名: Rin Sky。",
  "url": "https://nosunosukawa.github.io/dizzylog-site/index.ja.html",
  "installUrl": "https://apps.apple.com/jp/app/id6799015322",
  "inLanguage": "ja",
@@ -215,6 +236,22 @@
   },
   {
    "@type": "Question",
+   "name": "天気の変わり目のお知らせは、何を知らせますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "気象病が起きやすいと言われる条件（大きな低気圧・寒暖差など）が予報に出ている日の前の晩8時に、1通にまとめて知らせます。知らせるのは天気の予報で、体調の予測ではありません。最初は切になっていて、入にした条件だけが届きます。はじめの14日間は無料で、15日目からは めまい手帳 Pro の機能です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "台風のお知らせは、どう決まりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "気象庁の台風予報の予報円（台風の中心が入ると予想される範囲）が、お住まいの地域から500km以内にかかる予報になったとき、台風ごとに1回知らせます。判定に使うのは気象庁の予報時刻ごとの予報円で、発表から12時間をすぎた予報は使いません。台風の一覧と予報を気象庁から受け取り、近いかどうかはアプリが計算します（位置は送りません）。最新の情報は気象庁で確認してください。"
+   }
+  },
+  {
+   "@type": "Question",
    "name": "めまいと気圧の関係を記録できるアプリは？",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -234,15 +271,15 @@
    "name": "記録はどこに保存されますか？アカウントは必要ですか？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "記録は端末の中のアプリのデータベースに保存され、開発者のサーバーはありません。アカウント登録も不要です。端末の外に出るのは、気圧の予報を調べるために丸めた地域だけです。iPhone 専用（iOS 16 以降）で、表示は日本語と英語です。"
+    "text": "記録は端末の中のアプリのデータベースに保存され、開発者のサーバーはありません。アカウント登録も不要です。端末の外に出るのは、気圧の予報を調べるために丸めた地域だけです。台風のお知らせを入にしている人は、気象庁から台風の一覧と予報を受け取りますが、位置も記録も送りません。iPhone 専用（iOS 16 以降）で、表示は日本語と英語です。"
    }
   },
   {
    "@type": "Question",
-   "name": "「Rin: Migraine Tracker」と同じアプリですか？",
+   "name": "折りたたみの iPhone でも使えますか？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "いいえ、別の開発者の別のアプリです。このサイトのアプリは「めまい手帳」（App Store の ID 6799015322）で、めまい（回転性・浮動性・立ちくらみ）と頭痛の発作を記録して、受診用のPDFにまとめるためのアプリです。"
+    "text": "使えます。iPhone Duo を開いたときは、ホーム・ふりかえり・分析を左右2画面で表示します。閉じたときの外の画面でも使えます。"
    }
   }
  ]
@@ -272,10 +309,9 @@
 <main id="main">
 <div class="sheet">
 
-  <!-- 見開き: 左ページ＝発作の最中の画面 / 右ページ＝受診で渡す紙 -->
   <section class="hero">
-    <h1>発作が起きているあいだに、書き留めておく。</h1>
-    <p class="lead">頭痛や、回転性・浮動性・立ちくらみの発作を3タップで記録して、受診用の1つのPDFにまとめて渡せます。メニエール病・BPPVに。</p>
+    <h1>発作は、その場で記録。天気の変わり目は、前の晩に。</h1>
+    <p class="lead">頭痛や、回転性・浮動性・立ちくらみの発作を3タップで記録。寒暖差や大きな低気圧の日は、前の晩8時に1通でお知らせします。受診のときは、1つのPDFにまとめて渡せます。メニエール病・BPPVに。</p>
     <p><a class="getapp" href="https://apps.apple.com/jp/app/id6799015322" target="_blank" rel="noopener">App Store で入手</a></p>
     <p class="getnote">iPhone 用（iOS 16 以降）。App Store での正式名は「めまい手帳」（日本では「めまい手帳 - 頭痛・気圧の記録と予報」）です。</p>
 
@@ -285,26 +321,16 @@
       <figcaption>発作の最中に、これだけ。</figcaption>
     </figure>
 
-    <figure class="doc">
-      <div class="docsheet">
-        <p class="docttl">発作記録レポート（頭痛・めまい） <span>7月9日 – 8月7日</span></p>
-        <div class="docsum">
-          <div><b class="num">9</b><span>発作回数</span></div>
-          <div><b class="num">9</b><span>発作のあった日数</span></div>
-          <div><b class="num">2.0/3</b><span>平均の強さ</span></div>
+    <figure class="notice">
+      <div class="nbox" role="img" aria-label="お知らせの見本。めまい手帳から、前の晩8時。見出しは「あすは天気の変わり目です」。本文は「あすは1日で気圧が 11 hPa 下がる、寒暖差が 8℃の予報です」。">
+        <img src="assets/app-icon.png" width="30" height="30" alt="">
+        <div>
+          <p class="nhead"><span>めまい手帳</span><span class="num">20:00</span></p>
+          <b>あすは天気の変わり目です</b>
+          <p class="nbody">あすは1日で気圧が <span class="num">11 hPa</span> 下がる、寒暖差が <span class="num">8℃</span>の予報です</p>
         </div>
-        <table class="docrows">
-          <thead><tr><th scope="col">日付</th><th scope="col">午前</th><th scope="col">午後</th><th scope="col">夜</th></tr></thead>
-          <tbody>
-            <tr><td>8月7日</td><td>＋＋</td><td>—</td><td>—</td></tr>
-            <tr><td>8月5日</td><td>—</td><td>＋</td><td>—</td></tr>
-            <tr><td>8月2日</td><td>＋＋＋</td><td>—</td><td>—</td></tr>
-          </tbody>
-        </table>
-        <p class="docmore">ほか6件</p>
-        <p class="docfoot">本人が記録した内容の一覧で、診断や医学的評価は含みません。</p>
       </div>
-      <figcaption>受診のときに、これを渡します。</figcaption>
+      <figcaption>前の晩に、1通だけ。数字は見本です。</figcaption>
     </figure>
   </section>
 
@@ -342,6 +368,69 @@
     <p>1回目で時刻と気圧が残ります。続けて、どこがつらいか・どのくらいつらいか（3段階）。文字は打ちません。ほかは全部あとから足せます。</p>
   </section>
 
+  <section class="row" id="weather">
+    <p class="kicker">天気の変わり目<span class="new">2.1</span></p>
+    <table class="cmp">
+      <thead><tr><th scope="col">予報で見る条件</th><th scope="col">目安</th></tr></thead>
+      <tbody>
+        <tr><td>大きな低気圧</td><td>1日で <span class="num">10 hPa</span> 以上下がる</td></tr>
+        <tr><td>寒暖差</td><td>1日の差か、前日との差が <span class="num">7℃</span> 以上</td></tr>
+        <tr class="weak"><td>湿度が大きく上がる（4〜9月）</td><td><span class="num">25</span> ポイント以上上がる</td></tr>
+        <tr class="weak"><td>気圧が大きく上がる</td><td>1日で <span class="num">10 hPa</span> 以上上がる</td></tr>
+      </tbody>
+    </table>
+    <p class="tnote">薄い字の2つは根拠が弱めの条件です。自分に合うときだけ入れてください。</p>
+    <h2>気象病が起きやすいと言われる日を、前の晩8時に</h2>
+    <p>あしたの予報に当てはまる条件があれば、前の晩8時に1通にまとめて知らせます。言うのは天気の予報までで、体調の予測ではありません。</p>
+    <p>最初は切になっています。入にすると、大きな低気圧・寒暖差・台風が入ります。どの条件を知らせるかは、自分の記録を見ながら選べます。</p>
+    <p class="railnote">予報は、いまの気圧の予報と同じ1回の取得から読みます。通信は増えません。</p>
+  </section>
+
+  <section class="row" id="typhoon">
+    <p class="kicker">台風<span class="new">2.1</span></p>
+    <figure class="fig">
+      <svg viewBox="0 0 560 230" width="560" height="230" role="img"
+           aria-label="見本の図。右上に「この地域」の点と、そこから500kmの破線の輪。左下から右上へ、台風の進路の予報時刻ごとの予報円が4つ、先の時刻ほど大きくなって並ぶ。いちばん先（72時間後）の予報円が500kmの輪にかかっていて、ここでお知らせする。">
+        <g>
+          <rect x="497" y="1" width="42" height="19" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
+          <text x="518" y="15" font-size="12" fill="var(--ink-soft)" text-anchor="middle">見本</text>
+        </g>
+        <circle cx="400" cy="98" r="78" fill="none" stroke="var(--ink-soft)" stroke-width="1.2" stroke-dasharray="4 5"/>
+        <circle cx="400" cy="98" r="4.5" fill="var(--ink)"/>
+        <text x="412" y="94" font-size="16" fill="var(--ink)">この地域</text>
+        <text x="400" y="194" font-size="15" fill="var(--ink-soft)" text-anchor="middle" class="ax">500 km</text>
+        <path d="M70,206 L150,170 L238,128 L330,78" fill="none" stroke="var(--data)" stroke-width="1.5" stroke-dasharray="2 4"/>
+        <g fill="none" stroke-width="1.6">
+          <circle cx="70" cy="206" r="10" stroke="var(--data)"/>
+          <circle cx="150" cy="170" r="20" stroke="var(--data)"/>
+          <circle cx="238" cy="128" r="32" stroke="var(--data)"/>
+          <circle cx="330" cy="78" r="44" stroke="var(--accent)" stroke-width="2.2"/>
+        </g>
+        <g fill="var(--data)"><circle cx="70" cy="206" r="2.5"/><circle cx="150" cy="170" r="2.5"/><circle cx="238" cy="128" r="2.5"/></g>
+        <circle cx="330" cy="78" r="3" fill="var(--accent)"/>
+        <g font-size="15" fill="var(--ink-soft)" class="ax" text-anchor="middle">
+          <text x="70" y="186">いま</text><text x="150" y="140">+24h</text><text x="238" y="88">+48h</text>
+        </g>
+        <text x="330" y="143" font-size="15" fill="var(--accent)" text-anchor="middle" class="ax">+72h</text>
+        <text x="0" y="16" font-size="17" fill="var(--ink-soft)">予報時刻ごとの予報円（気象庁）</text>
+      </svg>
+    </figure>
+    <h2>予報円が近くにかかる予報になったら、1回だけ</h2>
+    <p>気象庁の台風予報の予報円（台風の中心が入ると予想される範囲）が、この地域から 500km 以内にかかる予報になったとき、台風ごとに1回知らせます。同じ台風のことは二度言いません。</p>
+    <p>判定に使うのは、気象庁の予報時刻ごとの予報円です。発表から12時間をすぎた予報は使いません。台風の一覧と予報を気象庁から受け取り、近いかどうかはアプリが計算します（位置は送りません）。最新の情報は気象庁で確認してください。</p>
+    <figure class="notice">
+      <div class="nbox" role="img" aria-label="お知らせの見本。見出しは「台風10号の予報円が、この地域の近くにかかります」。本文は「気象庁の台風予報をもとにアプリで計算: 9月3日 9時の予報円（台風の中心が入ると予想される範囲）が、この地域から約120kmまで近づきます。最新の情報は気象庁で確認してください。」">
+        <img src="assets/app-icon.png" width="30" height="30" alt="">
+        <div>
+          <p class="nhead"><span>めまい手帳</span><span>見本</span></p>
+          <b>台風10号の予報円が、この地域の近くにかかります</b>
+          <p class="nbody">気象庁の台風予報をもとにアプリで計算: 9月3日 9時の予報円（台風の中心が入ると予想される範囲）が、この地域から約120kmまで近づきます。最新の情報は気象庁で確認してください。</p>
+        </div>
+      </div>
+    </figure>
+    <p class="railnote">出典: <a href="https://www.jma.go.jp/bosai/map.html#contents=typhoon" target="_blank" rel="noopener">気象庁ホームページ（台風情報）</a>。台風が近づくかどうかは、この情報をもとにアプリが計算しています。気象庁の台風予報の範囲の外の地域では使えません。</p>
+  </section>
+
   <section class="row">
     <p class="kicker">気圧と天気</p>
     <figure class="fig">
@@ -374,13 +463,53 @@
         </g>
       </svg>
     </figure>
-    <h2>同じ時間軸に、並べるだけ</h2>
-    <p>ここに出るのは記録の集計で、原因の特定や発作の予測ではありません。</p>
+    <h2>自分の記録と、同じ時間軸に並べるだけ</h2>
+    <p>記録した瞬間の気圧は iPhone のセンサーで残ります。ここに出るのは記録の集計で、原因の特定や発作の予測ではありません。</p>
     <figure class="shot railnote">
       <img src="assets/insights-ja.png" width="640" height="1391" loading="lazy" decoding="async"
            alt="Pro の「月間サマリー」（過去30日）。発作のあった日・服薬日数・支障ありの日数、頭痛とめまいの内訳と平均のつらさ（3段階中1.8）、曜日と時間帯のマス目が並んでいる。">
       <figcaption>これも記録の集計です。</figcaption>
     </figure>
+  </section>
+
+  <section class="row" id="learn">
+    <p class="kicker">気象病の学び<span class="new">2.1</span></p>
+    <h2>気象病ってなに？を、5枚のカードで</h2>
+    <ol class="cards">
+      <li><div><b>気象病は、天気がきっかけの不調</b><span>天気の影響を受ける不調をまとめた呼び名です。</span></div></li>
+      <li><div><b>頭痛・めまい・耳鳴り・だるさ</b><span>痛みが中心のものは「天気痛」とも呼ばれます。</span></div></li>
+      <li><div><b>耳の奥が関わると考えられています</b><span>気圧の変化と内耳の関係は、まだ分かっていない点が多いです。</span></div></li>
+      <li><div><b>気圧・気温・湿度など</b><span>関係が調べられていますが、結果は分かれ、人によって違います。</span><small>出典: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10940451/" target="_blank" rel="noopener">Whether Weather Matters with Migraine（2024・総説）</a></small></div></li>
+      <li><div><b>合う条件は、自分の記録で</b><span>天気の変わり目の通知で、合うものだけ入に。</span></div></li>
+    </ol>
+    <p class="railnote">カード1〜3の出典: <a href="https://www.jmedj.co.jp/journal/paper/detail.php?id=22127" target="_blank" rel="noopener">佐藤純「『天気痛』を教えて下さい」日本医事新報</a>。気象病・天気痛は正式な病名ではなく、一般向けの呼び名です。</p>
+  </section>
+
+  <section class="row">
+    <p class="kicker">受診のときに</p>
+    <figure class="doc">
+      <div class="docsheet">
+        <p class="docttl">発作記録レポート（頭痛・めまい） <span>7月9日 – 8月7日</span></p>
+        <div class="docsum">
+          <div><b class="num">9</b><span>発作回数</span></div>
+          <div><b class="num">9</b><span>発作のあった日数</span></div>
+          <div><b class="num">2.0/3</b><span>平均の強さ</span></div>
+        </div>
+        <table class="docrows">
+          <thead><tr><th scope="col">日付</th><th scope="col">午前</th><th scope="col">午後</th><th scope="col">夜</th></tr></thead>
+          <tbody>
+            <tr><td>8月7日</td><td>＋＋</td><td>—</td><td>—</td></tr>
+            <tr><td>8月5日</td><td>—</td><td>＋</td><td>—</td></tr>
+            <tr><td>8月2日</td><td>＋＋＋</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p class="docmore">ほか6件</p>
+        <p class="docfoot">本人が記録した内容の一覧で、診断や医学的評価は含みません。</p>
+      </div>
+      <figcaption>受診のときに、これを渡します。</figcaption>
+    </figure>
+    <h2>1つのPDFにまとめて渡す</h2>
+    <p>直近30日・直近90日・全期間から選んで作ります。頭痛ダイアリー（日本頭痛学会の記録用紙）の様式にならった表です。</p>
   </section>
 
   <section class="row">
@@ -390,33 +519,57 @@
       <tbody>
         <tr><td>記録とタイマー・薬・生活ログ</td><td>受診用PDFと受診の準備</td></tr>
         <tr><td>直近3日のふりかえり（はじめの14日間は全部の表示）</td><td>全期間のふりかえりと月間サマリー</td></tr>
-        <tr><td>これから24時間の気圧・記録のお知らせ</td><td>1週間先までの気圧・大きく下がる前の通知・CSV書き出し</td></tr>
+        <tr><td>これから24時間の気圧・記録のお知らせ・気象病の学びのカード</td><td>1週間先までの気圧・CSV書き出し</td></tr>
+        <tr><td>気圧が下がる前・天気の変わり目・台風のお知らせ（入にした日から14日間）</td><td>15日目からも続くお知らせ</td></tr>
       </tbody>
     </table>
     <h2>記録はずっと無料</h2>
-    <p>広告はありません。記録に鍵はかかりません。気圧が下がる前のお知らせは、はじめの14日間は無料です。Pro は月額（14日間の無料トライアル付き）・年額・買い切りから選べます。中身は同じです。</p>
+    <p>広告はありません。記録に鍵はかかりません。お知らせの3つは、はじめの14日間は無料で、同じ14日間を分け合います。Pro は月額（14日間の無料トライアル付き）・年額・買い切りから選べます。中身は同じです。</p>
+  </section>
+
+  <section class="row" id="maker">
+    <p class="kicker">作り手から</p>
+    <div class="maker">
+      <img src="assets/maker-avatar.png" width="84" height="84" loading="lazy" decoding="async"
+           alt="作り手の分身の絵。実在の人物に似せたものではありません。">
+      <div>
+        <h2>ひとりで作っている、小さなアプリです</h2>
+        <p>投資家も広告もありません。あるのは、使ってくれる人の声だけです。Pro を選んでもらえると、不具合を直し、頼まれた機能を足し続けられます。記録は、無料のままずっと使えます。</p>
+        <p class="sign">— めまい手帳の作り手</p>
+      </div>
+    </div>
+    <ul class="promises">
+      <li>定期的に直して、足していきます</li>
+      <li>広告なし。記録はこの iPhone の中だけ</li>
+      <li>届いたメールは、全部読みます</li>
+    </ul>
   </section>
 
   <section class="row">
     <p class="kicker">データの置き場所</p>
     <figure class="fig">
-      <svg viewBox="0 0 560 130" width="560" height="130" role="img"
-           aria-label="記録は端末の中のデータベースに入っている。端末から外に出るのは、気圧を調べるために丸めた地域だけで、記録の内容は出ていかない。">
-        <rect x="1" y="12" width="150" height="106" fill="none" stroke="var(--ink-soft)"
+      <svg viewBox="0 0 560 150" width="560" height="150" role="img"
+           aria-label="記録は端末の中のデータベースに入っている。端末から外に出るのは、気圧を調べるために丸めた地域だけで、記録の内容は出ていかない。台風のお知らせを入にしている人は、気象庁から台風の一覧と予報を受け取るだけで、位置は送らない。">
+        <rect x="1" y="22" width="150" height="106" fill="none" stroke="var(--ink-soft)"
               stroke-width="1.5" rx="12"/>
-        <g><circle cx="37" cy="44" r="3.2" fill="var(--accent)"/><circle cx="75" cy="44" r="3.2" fill="var(--accent)"/><circle cx="75" cy="44" r="7" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="113" cy="44" r="3.2" fill="var(--accent)"/><circle cx="113" cy="44" r="7" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="113" cy="44" r="11" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="37" cy="76" r="3.2" fill="var(--accent)"/><circle cx="37" cy="76" r="7" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="75" cy="76" r="3.2" fill="var(--accent)"/></g>
-        <text x="76" y="108" font-size="12.5" fill="var(--ink-soft)" text-anchor="middle">記録</text>
-        <g stroke="var(--ink-soft)" stroke-width="1.5" fill="none">
-          <line x1="164" y1="65" x2="246" y2="65"/>
-        </g>
-        <polygon points="256,65 244,60 244,70" fill="var(--ink-soft)"/>
-        <rect x="268" y="50" width="140" height="30" fill="none" stroke="var(--ink-soft)"
+        <g><circle cx="37" cy="54" r="3.2" fill="var(--accent)"/><circle cx="75" cy="54" r="3.2" fill="var(--accent)"/><circle cx="75" cy="54" r="7" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="113" cy="54" r="3.2" fill="var(--accent)"/><circle cx="113" cy="54" r="7" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="113" cy="54" r="11" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="37" cy="86" r="3.2" fill="var(--accent)"/><circle cx="37" cy="86" r="7" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="75" cy="86" r="3.2" fill="var(--accent)"/></g>
+        <text x="76" y="118" font-size="12.5" fill="var(--ink-soft)" text-anchor="middle">記録</text>
+        <line x1="164" y1="52" x2="246" y2="52" stroke="var(--ink-soft)" stroke-width="1.5"/>
+        <polygon points="256,52 244,47 244,57" fill="var(--ink-soft)"/>
+        <rect x="268" y="37" width="140" height="30" fill="none" stroke="var(--ink-soft)"
               stroke-width="1" stroke-dasharray="4 4"/>
-        <text x="338" y="70" font-size="12.5" fill="var(--ink-soft)" text-anchor="middle">丸めた地域だけ</text>
+        <text x="338" y="57" font-size="12.5" fill="var(--ink-soft)" text-anchor="middle">丸めた地域だけ</text>
+        <text x="420" y="57" font-size="12" fill="var(--ink-soft)">→ 天気の予報</text>
+        <line x1="176" y1="100" x2="258" y2="100" stroke="var(--ink-soft)" stroke-width="1.5"/>
+        <polygon points="164,100 176,95 176,105" fill="var(--ink-soft)"/>
+        <rect x="268" y="85" width="140" height="30" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
+        <text x="338" y="105" font-size="12.5" fill="var(--ink-soft)" text-anchor="middle">台風の一覧と予報</text>
+        <text x="420" y="105" font-size="12" fill="var(--ink-soft)">← 気象庁</text>
+        <text x="268" y="138" font-size="11.5" fill="var(--ink-soft)">台風は受け取るだけ。位置は送りません</text>
       </svg>
     </figure>
     <h2>端末の中だけ</h2>
-    <p>サーバーがないので、アカウントもありません。</p>
+    <p>サーバーがないので、アカウントもありません。台風のお知らせを入にしている人だけ、気象庁から台風の一覧と予報を受け取ります。</p>
   </section>
 
   <section class="row" id="faq">
@@ -427,24 +580,29 @@
       <p>めまい手帳（日本の App Store での名前は「めまい手帳 - 頭痛・気圧の記録と予報」、旧名: Rin Sky）は、めまいや頭痛の発作をその場で記録し、受診用のPDFにまとめる iPhone アプリです。PDFは直近30日・直近90日・全期間から選んで作り、印刷しても、メールで渡しても、診察室で画面を見せても使えます。PDFの作成は めまい手帳 Pro の機能で、見本の紙はいつでも開けます。診断や医学的な評価はしません。</p>
       <h3>めまいが起きている最中でも記録できますか？</h3>
       <p>記録は大きなボタンを押していく形で、文字を打たずに保存できます。めまいでは種類（回転性・浮動性・立ちくらみ・その他）、続いた時間、つらさを選びます。つらさは頭痛ダイアリーと同じ3段階（軽度・中等度・重度）です。始まったときにタイマーを押しておけば、続いた時間はあとから思い出すのではなく実測で残ります。詳しいことは、おさまってから書き足せます。</p>
+      <h3>天気の変わり目のお知らせは、何を知らせますか？</h3>
+      <p>気象病が起きやすいと言われる条件（大きな低気圧・寒暖差など）が予報に出ている日の前の晩8時に、1通にまとめて知らせます。知らせるのは天気の予報で、体調の予測ではありません。最初は切になっていて、入にした条件だけが届きます。はじめの14日間は無料で、15日目からは めまい手帳 Pro の機能です。</p>
+      <h3>台風のお知らせは、どう決まりますか？</h3>
+      <p>気象庁の台風予報の予報円（台風の中心が入ると予想される範囲）が、お住まいの地域から500km以内にかかる予報になったとき、台風ごとに1回知らせます。判定に使うのは気象庁の予報時刻ごとの予報円で、発表から12時間をすぎた予報は使いません。台風の一覧と予報を気象庁から受け取り、近いかどうかはアプリが計算します（位置は送りません）。最新の情報は気象庁で確認してください。</p>
       <h3>めまいと気圧の関係を記録できるアプリは？</h3>
       <p>めまい手帳は、記録した瞬間の気圧を iPhone の気圧センサーで測ってその記録に残します。お住まいの地域のこれからの気圧の予報（Apple の天気サービス）も見られ、発作の記録と同じ時間軸に並べられます。並べて見せるのは記録の集計で、気圧が発作の原因かどうかを判定したり、発作を予測したりはしません。</p>
       <h3>頭痛も一緒に記録できますか？</h3>
       <p>できます。記録の最初に「頭痛」「めまい」「頭痛とめまい」から選びます。飲んだ薬と、効いたかどうか（○・△）も残せます。受診用の紙は、頭痛ダイアリー（日本頭痛学会の記録用紙）の様式にならった表で出ます。</p>
       <h3>記録はどこに保存されますか？アカウントは必要ですか？</h3>
-      <p>記録は端末の中のアプリのデータベースに保存され、開発者のサーバーはありません。アカウント登録も不要です。端末の外に出るのは、気圧の予報を調べるために丸めた地域だけです。iPhone 専用（iOS 16 以降）で、表示は日本語と英語です。</p>
-      <h3>「Rin: Migraine Tracker」と同じアプリですか？</h3>
-      <p>いいえ、別の開発者の別のアプリです。このサイトのアプリは「めまい手帳」（App Store の ID 6799015322）で、めまい（回転性・浮動性・立ちくらみ）と頭痛の発作を記録して、受診用のPDFにまとめるためのアプリです。</p>
+      <p>記録は端末の中のアプリのデータベースに保存され、開発者のサーバーはありません。アカウント登録も不要です。端末の外に出るのは、気圧の予報を調べるために丸めた地域だけです。台風のお知らせを入にしている人は、気象庁から台風の一覧と予報を受け取りますが、位置も記録も送りません。iPhone 専用（iOS 16 以降）で、表示は日本語と英語です。</p>
+      <h3>折りたたみの iPhone でも使えますか？</h3>
+      <p>使えます。iPhone Duo を開いたときは、ホーム・ふりかえり・分析を左右2画面で表示します。閉じたときの外の画面でも使えます。</p>
     </div>
     <p class="railnote"><a href="vertigo-app-comparison.ja.html">めまい・頭痛の記録アプリ比較（2026年10月時点）</a></p>
   </section>
 
   <section class="row">
     <div class="alarm">
-      <p>記録のためのアプリで、医療機器ではありません。診断も予測もしません。</p>
+      <p>記録のためのアプリで、医療機器ではありません。診断も予測もしません。お知らせは天気の予報で、体調を知らせるものではありません。</p>
       <ul>
         <li>初めての、急な、強いめまいは医師にご相談ください。</li>
         <li>胸の痛み、片側の脱力、ろれつが回らない、ものが二重に見える、突然の難聴があるときは緊急です。ただちに受診してください。</li>
+        <li>台風の備えや避難は、気象庁と自治体の情報に従ってください。</li>
       </ul>
     </div>
   </section>

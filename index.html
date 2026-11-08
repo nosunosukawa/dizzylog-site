@@ -3,20 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vertigo Tracker — Vertigo Diary: Log Attacks, Export a Doctor PDF</title>
-<meta name="description" content="Vertigo Tracker (formerly Rin Sky) is an iPhone vertigo and dizziness diary for Ménière's, BPPV and vestibular migraine. Log an attack while it is happening, then hand your doctor one PDF. Barometric pressure is recorded with each entry.">
+<title>Vertigo Tracker — Vertigo Diary: Log Attacks, Weather-Change Alerts, Doctor PDF</title>
+<meta name="description" content="Vertigo Tracker (formerly Rin Sky) is an iPhone vertigo and dizziness diary for Ménière's, BPPV and vestibular migraine. Log an attack while it is happening, get one note at 8 pm the evening before a big temperature swing or a deep low, and hand your doctor one PDF.">
 <style>
-  /* Wave 2 "notebook spread". Left page = the attack (the recording screen),
-     right page = the appointment (the sheet you hand over), split by one gutter rule.
-     Readers open this right after an attack or the night before an appointment,
-     often while unwell. So: nothing moves, no repeating pattern, no saturated colour,
-     pictures carry the argument and the prose is short.
-     The only marks that grow are the severity rings. */
   :root{
     color-scheme:light dark;
     --paper:#F4F7F9; --margin:#E7EEF3; --rule:#BFD1DC;
     --ink:#12212C; --ink-soft:#46626F; --accent:#1F4E79;
     --data:#6E8A9B; --alarm:#A63A3A; --alarm-bg:#F7E7E5;
+    --card:#FFFFFF;
     --spine:calc(max(0px, (100% - 1080px)/2) + 17rem);
   }
   @media (prefers-color-scheme: dark){
@@ -24,6 +19,7 @@
       --paper:#0C1720; --margin:#14212C; --rule:#2A4A5F;
       --ink:#E6EEF4; --ink-soft:#9CB4C2; --accent:#8CBBE6;
       --data:#7E9BAC; --alarm:#E38A8C; --alarm-bg:#2E1A1C;
+      --card:#172633;
     }
   }
 
@@ -31,13 +27,11 @@
   html{-webkit-text-size-adjust:100%;background:var(--paper)}
   body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
-    font-size:17.5px;line-height:1.75;-webkit-font-smoothing:antialiased;
+    font-size:17px;line-height:1.9;-webkit-font-smoothing:antialiased;
     overflow-wrap:break-word}
-  /* No animation or transition is declared anywhere. Silenced explicitly as well. */
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
   }
-  /* The spread: left page (--margin) / gutter (--rule) / right page (--paper). No texture. */
   @media (min-width:900px){
     body{background-image:linear-gradient(to right,
       var(--margin) 0 var(--spine),
@@ -45,8 +39,9 @@
       var(--paper) calc(var(--spine) + 1px) 100%)}
   }
 
-  /* A sturdy text serif, not a display serif: quiet authority at modest sizes. */
-  h1,h2,.docttl,.cmp th{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:600}
+  h1,h2,.docttl,.cmp th,.cards b{
+    font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:600}
+  [lang="ja"]{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
   .num,.ax{font-family:"SF Mono",Menlo,ui-monospace,monospace;font-variant-numeric:tabular-nums}
 
   .sheet{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -54,16 +49,15 @@
   a:hover{text-decoration-thickness:2px}
   a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;text-decoration:none}
   strong{font-weight:600}
-  p{margin:0;max-width:34em}
+  p{margin:0;max-width:28em}
   p + p{margin-top:12px}
   figure{margin:0}
-  figcaption{margin-top:10px;font-size:15px;line-height:1.65;color:var(--ink-soft);max-width:30em}
+  figcaption{margin-top:10px;font-size:15px;line-height:1.75;color:var(--ink-soft);max-width:26em}
 
   .skip{position:absolute;left:-9999px;top:0}
   .skip:focus{position:static;display:inline-block;margin:10px 20px;padding:10px 14px;
     background:var(--paper);border:2px solid var(--accent)}
 
-  /* App Store required URLs: support and privacy reachable without scrolling. */
   .topbar{background:var(--paper);border-bottom:1px solid var(--rule)}
   .topbar .sheet{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px}
   .brand{font-weight:700;font-size:15px;display:inline-block;padding:12px 0}
@@ -71,12 +65,13 @@
   .topbar a,footer a{display:inline-block;padding:12px 0;text-decoration:none}
   .topbar a:hover,footer a:hover{text-decoration:underline}
 
-  h1{margin:0;font-size:clamp(26px,6.2vw,32px);line-height:1.3;max-width:15em}
-  h2{margin:16px 0 6px;font-size:clamp(21px,3.8vw,24px);line-height:1.4;max-width:17em}
-  .lead{margin-top:14px;font-size:17.5px;max-width:29em}
-  .kicker{font-size:13px;letter-spacing:.08em;color:var(--ink-soft);margin:0 0 10px;max-width:none}
+  h1{margin:0;font-size:clamp(22px,5.4vw,27px);line-height:1.45;max-width:15em;text-wrap:balance}
+  h2{margin:16px 0 6px;font-size:clamp(19px,3.4vw,21px);line-height:1.5;max-width:17em;text-wrap:balance}
+  .lead{margin-top:14px;font-size:17px;max-width:25em}
+  .kicker{font-size:13px;letter-spacing:.06em;color:var(--ink-soft);margin:0 0 10px;max-width:none}
+  .new{display:inline-block;margin-left:8px;padding:0 6px;border:1px solid var(--accent);
+    color:var(--accent);font-size:11.5px;letter-spacing:.04em;line-height:1.6;vertical-align:1px}
 
-  /* Sections start with a 24px tick across the gutter. No full-width dividers. */
   .row{position:relative;padding:34px 0}
   .row::before{content:"";position:absolute;top:0;left:-12px;width:24px;height:2px;
     background:var(--accent)}
@@ -90,14 +85,23 @@
   .fig svg{display:block;width:100%;height:auto;max-width:560px}
   .shot{margin-top:22px}
 
-  /* The doctor report, set as a sheet in HTML rather than a phone screenshot:
-     legible at 390px and it weighs nothing. */
-  .doc{margin-top:24px}
+  .notice{margin-top:24px}
+  .nbox{display:flex;gap:11px;align-items:flex-start;max-width:23em;padding:12px 14px 13px;
+    border-radius:18px;background:var(--card);border:1px solid var(--rule)}
+  .nbox img{flex:none;width:30px;height:30px;border-radius:7px;margin-top:2px}
+  .nbox div{min-width:0;flex:1}
+  .nhead{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;line-height:1.5;
+    color:var(--ink-soft);max-width:none}
+  .nbox b{display:block;font-size:15px;line-height:1.5;margin-top:1px}
+  .nbody{font-size:14.5px;line-height:1.6;max-width:none;margin-top:1px}
+  .nbox + .nbox{margin-top:8px}
+
+  .doc{margin-top:22px}
   .docsheet{border:1px solid var(--accent);background:var(--paper);padding:16px 16px 14px;
     max-width:34em}
-  .docttl{font-size:16.5px;margin:0}
-  .docttl span{font-family:inherit;font-weight:400;font-size:14px;color:var(--ink-soft);
-    margin-left:10px;white-space:nowrap}
+  .docttl{font-size:16px;margin:0}
+  .docttl span{font-weight:400;font-size:14px;color:var(--ink-soft);margin-left:10px;
+    white-space:nowrap}
   .docsum{display:flex;flex-wrap:wrap;gap:6px 24px;margin:14px 0 12px}
   .docsum div{min-width:0}
   .docsum b{display:block;font-size:25px;line-height:1.15;font-weight:600}
@@ -109,18 +113,40 @@
   .docrows td{padding:7px 6px 7px 0;border-bottom:1px solid var(--rule)}
   .docrows th:last-child,.docrows td:last-child{text-align:right;padding-right:0}
   .docmore{font-size:13px;color:var(--ink-soft);margin-top:8px;max-width:none}
-  .docfoot{font-size:12.5px;line-height:1.6;color:var(--ink-soft);margin-top:12px;
+  .docfoot{font-size:12.5px;line-height:1.65;color:var(--ink-soft);margin-top:12px;
     padding-top:10px;border-top:1px solid var(--rule);max-width:none}
 
   table.cmp{width:100%;border-collapse:collapse;font-size:15.5px;max-width:34em}
-  .cmp th{text-align:left;font-size:14px;padding:0 10px 6px 0;
+  .cmp th{text-align:left;font-size:13.5px;padding:0 10px 6px 0;
     border-bottom:2px solid var(--accent);width:50%}
   .cmp td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top;
-    line-height:1.5}
+    line-height:1.55}
   .cmp th:last-child,.cmp td:last-child{padding-right:0}
+  .cmp .num{white-space:nowrap}
+  .cmp tr.weak td{color:var(--ink-soft)}
+  .tnote{font-size:14px;line-height:1.7;color:var(--ink-soft);margin-top:10px;max-width:30em}
+
+  ol.cards{list-style:none;margin:6px 0 0;padding:0;max-width:30em;counter-reset:c}
+  .cards li{counter-increment:c;display:grid;grid-template-columns:2.2em 1fr;gap:0 10px;
+    padding:11px 0;border-bottom:1px solid var(--rule)}
+  .cards li::before{content:counter(c);font-family:"SF Mono",Menlo,ui-monospace,monospace;
+    font-size:13px;color:var(--accent);padding-top:3px}
+  .cards b{display:block;font-size:16px;line-height:1.5}
+  .cards span{display:block;font-size:14.5px;line-height:1.65;color:var(--ink-soft)}
+  .cards small{display:block;font-size:12.5px;line-height:1.6;color:var(--ink-soft);margin-top:2px}
+  .cards small a{font-weight:400}
+
+  .maker{display:flex;gap:18px;align-items:flex-start;margin-top:4px;max-width:34em}
+  .maker img{flex:none;width:84px;height:84px;border-radius:50%;border:1px solid var(--rule)}
+  .maker{flex-wrap:wrap}
+  .maker div{min-width:0;flex:1 1 16em}
+  .sign{font-size:14.5px;color:var(--ink-soft);margin-top:10px}
+  ul.promises{margin:16px 0 0;padding-left:1.2em;max-width:30em}
+  .promises li{margin-top:4px}
+  .promises li::marker{color:var(--accent)}
 
   .alarm{border-left:5px solid var(--alarm);background:var(--alarm-bg);padding:18px 20px}
-  .alarm p,.alarm ul{max-width:34em}
+  .alarm p,.alarm ul{max-width:30em}
   .alarm ul{margin:12px 0 0;padding-left:1.15em}
   .alarm li{margin-top:8px}
   .alarm li::marker{color:var(--alarm)}
@@ -131,47 +157,43 @@
   footer .sheet{display:flex;flex-wrap:wrap;gap:0 16px}
   footer span{padding:12px 0;display:inline-block}
 
-  /* Wide screens: left page holds the eyebrow, the note and the small device shot;
-     right page holds the heading and the large figure. */
   @media (min-width:900px){
     .sheet{padding:0}
     .row,.hero{border-left:0;padding-left:0;margin-left:0;
-      display:grid;grid-template-columns:17rem minmax(0,32em) 1fr}
+      display:grid;grid-template-columns:17rem minmax(0,29em) 1fr}
     .row > *,.hero > *{grid-column:2;padding-left:30px}
     .row > .kicker,.row > .railnote,.hero > .shot{
       grid-column:1;padding-left:0;padding-right:26px;text-align:right}
     .row > .kicker{grid-row:1}
-    .row > .railnote{grid-row:2}
-    .hero > .shot{grid-row:1/span 3;margin-top:6px}
+    .row > .railnote{grid-row:2/span 6;align-self:start}
+    .hero{grid-template-rows:repeat(4,auto) 1fr}
+    .hero > .shot{grid-row:1/span 5;margin-top:6px}
     .hero > .shot img{margin-left:auto}
     .hero > .shot figcaption{margin-left:auto}
     .row::before{left:calc(17rem - 12px)}
-    .railnote{font-size:14.5px;line-height:1.6;color:var(--ink-soft);max-width:none}
+    .row > ul.promises{padding-left:calc(30px + 1.2em)}
+    .railnote{font-size:14.5px;line-height:1.7;color:var(--ink-soft);max-width:none}
     .help .sheet,footer .sheet,.topbar .sheet{padding:0 20px}
   }
   @media (max-width:899px){
     .railnote{font-size:15px;color:var(--ink-soft);margin-top:12px}
   }
-  /* App Store へのリンク（2026-10-10）。塗りの箱にはしない——このページは彩度で殴らない。
-     罫と同じ考え方で、2pxの枠だけで「押せる」ことを示す */
   .getapp{display:inline-flex;align-items:center;min-height:48px;margin-top:20px;
     padding:10px 20px;border:2px solid var(--accent);color:var(--accent);
     font-size:16px;font-weight:600;text-decoration:none}
   .getapp:hover{text-decoration:underline}
   .getnote{margin-top:8px;font-size:13.5px;color:var(--ink-soft);max-width:none}
   .help .getapp{margin:0 0 14px}
-  /* よくある質問。問いは見出し、答えは本文。箱は作らない */
   .faq h3{margin:22px 0 4px;font-size:17px;line-height:1.55;font-weight:600;max-width:28em}
   .faq h3:first-child{margin-top:4px}
   .faq p{max-width:30em}
 </style>
-<meta property="og:title" content="Vertigo Tracker — Headache &amp; vertigo diary with a doctor-ready PDF">
-<meta property="og:description" content="Log a dizzy spell in 3 taps, right when it happens. Turn it into a doctor-ready PDF.">
+<meta property="og:title" content="Vertigo Tracker — Log it as it happens. Know about weather changes the evening before.">
+<meta property="og:description" content="Log a dizzy spell in 3 taps, right when it happens. Get one note the evening before a big temperature swing or a deep low. Turn it all into a doctor-ready PDF.">
 <meta property="og:url" content="https://nosunosukawa.github.io/dizzylog-site/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://nosunosukawa.github.io/dizzylog-site/">
 <meta name="apple-itunes-app" content="app-id=6799015322">
-<!-- Structured data (2026-10-10). No price, rating or company name. FAQPage text must match the visible FAQ -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -179,7 +201,7 @@
  "name": "Vertigo Tracker",
  "operatingSystem": "iOS",
  "applicationCategory": "MedicalApplication",
- "description": "A vertigo and dizziness diary for iPhone (formerly Rin Sky). Log a spinning, floating or lightheaded attack, or a headache, the moment it happens and turn your records into a PDF for your doctor. Barometric pressure is recorded with each entry from the iPhone's sensor. Records stay on the device; no account.",
+ "description": "A vertigo and dizziness diary for iPhone (formerly Rin Sky). Log a spinning, floating or lightheaded attack, or a headache, the moment it happens and turn your records into a PDF for your doctor. Barometric pressure is recorded with each entry from the iPhone's sensor. Optional weather-change alerts send one note at 8 pm the evening before days with weather often linked to weather-related symptoms, such as a big temperature swing or a deep low, and one when a JMA typhoon forecast circle is expected to come near. Alerts describe the weather forecast only; the app does not predict symptoms. Records stay on the device; no account.",
  "url": "https://nosunosukawa.github.io/dizzylog-site/",
  "installUrl": "https://apps.apple.com/us/app/id6799015322",
  "inLanguage": "en",
@@ -213,6 +235,22 @@
   },
   {
    "@type": "Question",
+   "name": "What do the weather change alerts tell me?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "When tomorrow's forecast shows conditions often linked to weather-related symptoms, such as a deep low or a big temperature swing, you get one note at 8 pm the evening before. It is a weather forecast, not a health prediction. The alerts are off until you turn them on, and only the conditions you choose are sent. They are free for your first 14 days and part of Vertigo Tracker Pro after that."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do typhoon alerts work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You get one alert per typhoon when its Japan Meteorological Agency (JMA) forecast circle, the area where the center is expected to be, is forecast to come within 500 km of your area. The app uses the JMA forecast circle at each JMA forecast time and ignores forecasts issued more than 12 hours ago. It downloads the typhoon list and forecast from JMA and calculates the distance itself; it does not send your location. Check JMA for the latest. It works only in areas covered by the JMA typhoon forecast."
+   }
+  },
+  {
+   "@type": "Question",
    "name": "Is there an app that records barometric pressure with each vertigo attack?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -232,15 +270,15 @@
    "name": "Where are my records stored? Do I need an account?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Records live in a database inside the app on your phone. There is no server and no account. The only thing that leaves the device is a rounded area used to look up the pressure forecast. iPhone only (iOS 16 or later), in English and Japanese."
+    "text": "Records live in a database inside the app on your phone. There is no server and no account. The only thing that leaves the device is a rounded area used to look up the pressure forecast. If typhoon alerts are on, the app also downloads the typhoon list and forecast from JMA, without sending your location or records. iPhone only (iOS 16 or later), in English and Japanese."
    }
   },
   {
    "@type": "Question",
-   "name": "Is Vertigo Tracker the same app as “Rin: Migraine Tracker”?",
+   "name": "Does it work on a foldable iPhone?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. That is a different app from a different developer. This site is for Vertigo Tracker (App Store ID 6799015322), an app for logging vertigo, dizziness and headache attacks and turning them into a PDF for your doctor."
+    "text": "Yes. When iPhone Duo is open, Home, History and Insights use two side-by-side panes. It also works on the outer screen when closed."
    }
   }
  ]
@@ -270,11 +308,9 @@
 <main id="main">
 <div class="sheet">
 
-  <!-- The spread: left page = the screen during an attack, right page = the sheet you hand over -->
   <section class="hero">
-    <h1>Write it down while it is still happening.</h1>
-    <p class="lead">Log a headache or a spinning, floating or lightheaded attack in three
-      taps. One PDF for the appointment. For Ménière's and BPPV.</p>
+    <h1>Log it as it happens. Hear about weather changes the evening before.</h1>
+    <p class="lead">Log a headache or a spinning, floating or lightheaded attack in three taps. Get one note at 8 pm before a big temperature swing or a deep low. One PDF for the appointment. For Ménière's and BPPV.</p>
     <p><a class="getapp" href="https://apps.apple.com/us/app/id6799015322" target="_blank" rel="noopener">Download on the App Store</a></p>
     <p class="getnote">For iPhone (iOS 16 or later). Listed on the App Store as “Vertigo Tracker”.</p>
 
@@ -284,26 +320,16 @@
       <figcaption>During an attack, this is all.</figcaption>
     </figure>
 
-    <figure class="doc">
-      <div class="docsheet">
-        <p class="docttl">Episode report (headache &amp; dizziness) <span>Jul 9 – Aug 7</span></p>
-        <div class="docsum">
-          <div><b class="num">9</b><span>episodes</span></div>
-          <div><b class="num">9</b><span>days</span></div>
-          <div><b class="num">2.0/3</b><span>average severity</span></div>
+    <figure class="notice">
+      <div class="nbox" role="img" aria-label="A sample notification from Vertigo Tracker at 8 pm. Title: Weather change tomorrow. Body: Tomorrow's forecast: pressure falls 0.33 inHg in a day; a temperature swing of 14°F.">
+        <img src="assets/app-icon.png" width="30" height="30" alt="">
+        <div>
+          <p class="nhead"><span>Vertigo Tracker</span><span class="num">8:00 PM</span></p>
+          <b>Weather change tomorrow</b>
+          <p class="nbody">Tomorrow's forecast: pressure falls <span class="num">0.33 inHg</span> in a day; a temperature swing of <span class="num">14°F</span></p>
         </div>
-        <table class="docrows">
-          <thead><tr><th scope="col">Date</th><th scope="col">AM</th><th scope="col">PM</th><th scope="col">Night</th></tr></thead>
-          <tbody>
-            <tr><td>Aug 7</td><td>++</td><td>—</td><td>—</td></tr>
-            <tr><td>Aug 5</td><td>—</td><td>+</td><td>—</td></tr>
-            <tr><td>Aug 2</td><td>+++</td><td>—</td><td>—</td></tr>
-          </tbody>
-        </table>
-        <p class="docmore">6 more</p>
-        <p class="docfoot">Recorded by the patient. No diagnosis.</p>
       </div>
-      <figcaption>This is what you hand over.</figcaption>
+      <figcaption>One note, the evening before. Numbers are a sample.</figcaption>
     </figure>
   </section>
 
@@ -335,8 +361,70 @@
       </svg>
     </figure>
     <h2>Three taps</h2>
-    <p>The first tap saves the time and the air pressure. Then what hurts, and how bad, on three
-      steps. Everything else can wait, and nothing is typed.</p>
+    <p>The first tap saves the time and the air pressure. Then what hurts, and how bad, on three steps. Everything else can wait, and nothing is typed.</p>
+  </section>
+
+  <section class="row" id="weather">
+    <p class="kicker">Weather changes<span class="new">2.1</span></p>
+    <table class="cmp">
+      <thead><tr><th scope="col">Forecast condition</th><th scope="col">Threshold</th></tr></thead>
+      <tbody>
+        <tr><td>Deep low</td><td>Pressure falls <span class="num">10 hPa (0.30 inHg)</span> or more in a day</td></tr>
+        <tr><td>Big temperature swing</td><td><span class="num">7°C (13°F)</span> or more within the day or from the day before</td></tr>
+        <tr class="weak"><td>Sharp rise in humidity (April–September)</td><td>Up <span class="num">25</span> points or more</td></tr>
+        <tr class="weak"><td>Sharp pressure rise</td><td>Rises <span class="num">10 hPa (0.30 inHg)</span> or more in a day</td></tr>
+      </tbody>
+    </table>
+    <p class="tnote">The two in lighter type have weaker evidence. Turn them on only if they fit you.</p>
+    <h2>Days often linked to weather-related symptoms, at 8 pm the evening before</h2>
+    <p>If tomorrow's forecast matches a condition you chose, you get one note at 8 pm the evening before, with everything in it. It describes the weather forecast only — not how you will feel.</p>
+    <p>The alerts are off until you turn them on. Turning them on selects a deep low, a big temperature swing and typhoons; change them to fit what your own log shows.</p>
+    <p class="railnote">The app reads these from the same single forecast download it already makes for pressure. No extra requests.</p>
+  </section>
+
+  <section class="row" id="typhoon">
+    <p class="kicker">Typhoons<span class="new">2.1</span></p>
+    <figure class="fig">
+      <svg viewBox="0 0 560 230" width="560" height="230" role="img"
+           aria-label="A sample figure. Upper right: a dot marked Your area with a dashed 500 km ring around it. From lower left to upper right, a typhoon track with four JMA forecast circles, each larger at later forecast times. The last circle, at 72 hours, reaches the 500 km ring, and that is when the alert is sent.">
+        <g>
+          <rect x="489" y="1" width="50" height="19" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
+          <text x="514" y="15" font-size="12" fill="var(--ink-soft)" text-anchor="middle">Sample</text>
+        </g>
+        <circle cx="400" cy="98" r="78" fill="none" stroke="var(--ink-soft)" stroke-width="1.2" stroke-dasharray="4 5"/>
+        <circle cx="400" cy="98" r="4.5" fill="var(--ink)"/>
+        <text x="412" y="94" font-size="16" fill="var(--ink)">Your area</text>
+        <text x="400" y="194" font-size="15" fill="var(--ink-soft)" text-anchor="middle" class="ax">500 km</text>
+        <path d="M70,206 L150,170 L238,128 L330,78" fill="none" stroke="var(--data)" stroke-width="1.5" stroke-dasharray="2 4"/>
+        <g fill="none" stroke-width="1.6">
+          <circle cx="70" cy="206" r="10" stroke="var(--data)"/>
+          <circle cx="150" cy="170" r="20" stroke="var(--data)"/>
+          <circle cx="238" cy="128" r="32" stroke="var(--data)"/>
+          <circle cx="330" cy="78" r="44" stroke="var(--accent)" stroke-width="2.2"/>
+        </g>
+        <g fill="var(--data)"><circle cx="70" cy="206" r="2.5"/><circle cx="150" cy="170" r="2.5"/><circle cx="238" cy="128" r="2.5"/></g>
+        <circle cx="330" cy="78" r="3" fill="var(--accent)"/>
+        <g font-size="15" fill="var(--ink-soft)" class="ax" text-anchor="middle">
+          <text x="70" y="186">now</text><text x="150" y="140">+24h</text><text x="238" y="88">+48h</text>
+        </g>
+        <text x="330" y="143" font-size="15" fill="var(--accent)" text-anchor="middle" class="ax">+72h</text>
+        <text x="0" y="16" font-size="17" fill="var(--ink-soft)">JMA forecast circles</text>
+      </svg>
+    </figure>
+    <h2>One alert when a forecast circle is expected to come near</h2>
+    <p>You get one alert per typhoon when its Japan Meteorological Agency (JMA) forecast circle — the area where the center is expected to be — is forecast to come within 500 km of your area. The same typhoon is never announced twice.</p>
+    <p>The app uses the forecast circle at each JMA forecast time, and ignores forecasts issued more than 12 hours ago. It downloads the typhoon list and forecast from JMA and calculates the distance itself; it does not send your location. Check JMA for the latest.</p>
+    <figure class="notice">
+      <div class="nbox" role="img" aria-label="A sample notification. Title: Typhoon No. 10: JMA forecast circle near your area. Body: Calculated by this app from the JMA typhoon forecast: at Sep 3, 9:00 AM, the forecast circle (where the center is expected to be) comes within about 120 km of your area. Check JMA for the latest.">
+        <img src="assets/app-icon.png" width="30" height="30" alt="">
+        <div>
+          <p class="nhead"><span>Vertigo Tracker</span><span>Sample</span></p>
+          <b>Typhoon No. 10: JMA forecast circle near your area</b>
+          <p class="nbody">Calculated by this app from the JMA typhoon forecast: at Sep 3, 9:00 AM, the forecast circle (where the center is expected to be) comes within about 120 km of your area. Check JMA for the latest.</p>
+        </div>
+      </div>
+    </figure>
+    <p class="railnote">Source: <a href="https://www.jma.go.jp/bosai/map.html#contents=typhoon" target="_blank" rel="noopener">Japan Meteorological Agency website (typhoon information)</a>. Whether a typhoon comes near is calculated by this app from that information. Available only in areas covered by the JMA typhoon forecast (the western North Pacific and nearby).</p>
   </section>
 
   <section class="row">
@@ -371,13 +459,53 @@
         </g>
       </svg>
     </figure>
-    <h2>Two records, one timeline</h2>
-    <p>These are tallies of your own entries, not causes or predictions.</p>
+    <h2>Your log and the pressure, on one timeline</h2>
+    <p>The pressure at each record comes from your iPhone's barometer. These are tallies of your own entries, not causes or predictions.</p>
     <figure class="shot railnote">
       <img src="assets/insights-en.png" width="640" height="1391" loading="lazy" decoding="async"
            alt="The Monthly summary (Pro) for the last 30 days: days with an episode, days with medication, days impaired, a breakdown by headache and dizziness with average severity 1.8 of 3, and a weekday by time-of-day grid.">
       <figcaption>Also tallies of your entries.</figcaption>
     </figure>
+  </section>
+
+  <section class="row" id="learn">
+    <p class="kicker">Learn<span class="new">2.1</span></p>
+    <h2>Weather-related symptoms, in five tip cards</h2>
+    <ol class="cards">
+      <li><div><b>Weather-related symptoms (kishō-byō)</b><span>A Japanese umbrella term for feeling unwell as the weather changes.</span></div></li>
+      <li><div><b>Headache, dizziness, ringing ears, fatigue</b><span>When pain is the main symptom, it is sometimes called “weather pain.”</span></div></li>
+      <li><div><b>The inner ear is thought to be involved</b><span>How pressure changes affect the inner ear is still not well understood.</span></div></li>
+      <li><div><b>Pressure, temperature, humidity and more</b><span>These have been studied, but results are mixed and differ by person.</span><small>Source: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10940451/" target="_blank" rel="noopener">Whether Weather Matters with Migraine (2024 review)</a></small></div></li>
+      <li><div><b>Find the conditions that fit you in your log</b><span>Turn on only those in the weather change alerts.</span></div></li>
+    </ol>
+    <p class="railnote">Source for cards 1–3: <a href="https://www.jmedj.co.jp/journal/paper/detail.php?id=22127" target="_blank" rel="noopener">Jun Sato, “What is weather pain?” Japan Medical Journal (Japanese)</a>. “Weather-related symptoms” is an everyday term, not a formal diagnosis.</p>
+  </section>
+
+  <section class="row">
+    <p class="kicker">At the appointment</p>
+    <figure class="doc">
+      <div class="docsheet">
+        <p class="docttl">Episode report (headache &amp; dizziness) <span>Jul 9 – Aug 7</span></p>
+        <div class="docsum">
+          <div><b class="num">9</b><span>episodes</span></div>
+          <div><b class="num">9</b><span>days</span></div>
+          <div><b class="num">2.0/3</b><span>average severity</span></div>
+        </div>
+        <table class="docrows">
+          <thead><tr><th scope="col">Date</th><th scope="col">AM</th><th scope="col">PM</th><th scope="col">Night</th></tr></thead>
+          <tbody>
+            <tr><td>Aug 7</td><td>++</td><td>—</td><td>—</td></tr>
+            <tr><td>Aug 5</td><td>—</td><td>+</td><td>—</td></tr>
+            <tr><td>Aug 2</td><td>+++</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p class="docmore">6 more</p>
+        <p class="docfoot">Recorded by the patient. No diagnosis.</p>
+      </div>
+      <figcaption>This is what you hand over.</figcaption>
+    </figure>
+    <h2>One PDF for your doctor</h2>
+    <p>Choose the last 30 days, the last 90 days or everything. Print it, email it, or show it on screen.</p>
   </section>
 
   <section class="row">
@@ -387,31 +515,57 @@
       <tbody>
         <tr><td>Recording, the timer, medicines and daily logs</td><td>Doctor-ready PDF and visit prep</td></tr>
         <tr><td>History for the last 3 days (every view for your first 14 days)</td><td>Full history and the monthly summary</td></tr>
-        <tr><td>Pressure for the next 24 hours, record reminders</td><td>Pressure a week ahead, pre-drop alerts, CSV export</td></tr>
+        <tr><td>Pressure for the next 24 hours, record reminders, tip cards</td><td>Pressure a week ahead, CSV export</td></tr>
+        <tr><td>Pre-drop, weather change and typhoon alerts (14 days from when you turn them on)</td><td>Alerts that keep going after day 14</td></tr>
       </tbody>
     </table>
     <h2>Recording is free</h2>
-    <p>No ads, and recording never locks. Alerts before the pressure falls are free for your first 14 days. Pro is a monthly plan with a 14-day free trial, a yearly plan, or a one-time purchase — all unlock the same features.</p>
+    <p>No ads, and recording never locks. All three kinds of alerts are free for your first 14 days, sharing the same 14 days. Pro is a monthly plan with a 14-day free trial, a yearly plan, or a one-time purchase — all unlock the same features.</p>
+  </section>
+
+  <section class="row" id="maker">
+    <p class="kicker">From the maker</p>
+    <div class="maker">
+      <img src="assets/maker-avatar.png" width="84" height="84" loading="lazy" decoding="async"
+           alt="An illustrated stand-in for the maker. Not a likeness of a real person.">
+      <div>
+        <h2>A small app, made by one person</h2>
+        <p>No investors, no ads — just the feedback of the people who use it. Choosing Pro lets me keep fixing bugs and adding what you ask for. Logging stays free, always.</p>
+        <p class="sign">— The maker of Vertigo Tracker</p>
+      </div>
+    </div>
+    <ul class="promises">
+      <li>Regular updates and fixes</li>
+      <li>No ads. Your records stay on this iPhone</li>
+      <li>I read every email</li>
+    </ul>
   </section>
 
   <section class="row">
     <p class="kicker">Your data</p>
     <figure class="fig">
-      <svg viewBox="0 0 560 130" width="560" height="130" role="img"
-           aria-label="Records live in a database inside the app on the phone. The only thing that leaves the device is a rounded area, sent to look up the pressure forecast; the records themselves never leave.">
-        <rect x="1" y="12" width="150" height="106" fill="none" stroke="var(--ink-soft)"
+      <svg viewBox="0 0 560 150" width="560" height="150" role="img"
+           aria-label="Records live in a database inside the app on the phone. The only thing that leaves the device is a rounded area, sent to look up the forecast; the records themselves never leave. With typhoon alerts on, the app also downloads the typhoon list and forecast from JMA, without sending your location.">
+        <rect x="1" y="22" width="150" height="106" fill="none" stroke="var(--ink-soft)"
               stroke-width="1.5" rx="12"/>
-        <g><circle cx="37" cy="44" r="3.2" fill="var(--accent)"/><circle cx="75" cy="44" r="3.2" fill="var(--accent)"/><circle cx="75" cy="44" r="7" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="113" cy="44" r="3.2" fill="var(--accent)"/><circle cx="113" cy="44" r="7" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="113" cy="44" r="11" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="37" cy="76" r="3.2" fill="var(--accent)"/><circle cx="37" cy="76" r="7" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="75" cy="76" r="3.2" fill="var(--accent)"/></g>
-        <text x="76" y="108" font-size="12.5" fill="var(--ink-soft)" text-anchor="middle">Records</text>
-        <line x1="164" y1="65" x2="246" y2="65" stroke="var(--ink-soft)" stroke-width="1.5"/>
-        <polygon points="256,65 244,60 244,70" fill="var(--ink-soft)"/>
-        <rect x="268" y="50" width="160" height="30" fill="none" stroke="var(--ink-soft)"
+        <g><circle cx="37" cy="54" r="3.2" fill="var(--accent)"/><circle cx="75" cy="54" r="3.2" fill="var(--accent)"/><circle cx="75" cy="54" r="7" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="113" cy="54" r="3.2" fill="var(--accent)"/><circle cx="113" cy="54" r="7" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="113" cy="54" r="11" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="37" cy="86" r="3.2" fill="var(--accent)"/><circle cx="37" cy="86" r="7" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="75" cy="86" r="3.2" fill="var(--accent)"/></g>
+        <text x="76" y="118" font-size="12.5" fill="var(--ink-soft)" text-anchor="middle">Records</text>
+        <line x1="164" y1="52" x2="246" y2="52" stroke="var(--ink-soft)" stroke-width="1.5"/>
+        <polygon points="256,52 244,47 244,57" fill="var(--ink-soft)"/>
+        <rect x="268" y="37" width="150" height="30" fill="none" stroke="var(--ink-soft)"
               stroke-width="1" stroke-dasharray="4 4"/>
-        <text x="348" y="70" font-size="12.5" fill="var(--ink-soft)" text-anchor="middle">A rounded area</text>
+        <text x="343" y="57" font-size="12.5" fill="var(--ink-soft)" text-anchor="middle">A rounded area</text>
+        <text x="428" y="57" font-size="12" fill="var(--ink-soft)">→ forecast</text>
+        <line x1="176" y1="100" x2="258" y2="100" stroke="var(--ink-soft)" stroke-width="1.5"/>
+        <polygon points="164,100 176,95 176,105" fill="var(--ink-soft)"/>
+        <rect x="268" y="85" width="150" height="30" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
+        <text x="343" y="105" font-size="12.5" fill="var(--ink-soft)" text-anchor="middle">Typhoon forecasts</text>
+        <text x="428" y="105" font-size="12" fill="var(--ink-soft)">← JMA</text>
+        <text x="268" y="138" font-size="11.5" fill="var(--ink-soft)">Download only. Your location is not sent.</text>
       </svg>
     </figure>
     <h2>On the device only</h2>
-    <p>No server, so no account.</p>
+    <p>No server, so no account. Only people with typhoon alerts on download typhoon forecasts from JMA.</p>
   </section>
 
   <section class="row" id="faq">
@@ -422,25 +576,29 @@
       <p>Vertigo Tracker (formerly Rin Sky) is an iPhone app for logging vertigo, dizziness and headache attacks the moment they happen and turning them into a doctor-ready PDF. Choose the last 30 days, the last 90 days or everything, then print it, email it or show it on screen in the exam room. Creating the PDF is a Vertigo Tracker Pro feature; the sample report can always be opened. It does not diagnose.</p>
       <h3>Can I log a dizzy spell while it is still happening?</h3>
       <p>Yes. Recording is a few large buttons and nothing is typed. For dizziness you pick the type (spinning, floating, lightheaded or other), how long it lasted and how bad it was, on three steps: mild, moderate, severe. Start the timer when an attack begins and the duration is measured instead of remembered. Details can be added once it is over.</p>
+      <h3>What do the weather change alerts tell me?</h3>
+      <p>When tomorrow's forecast shows conditions often linked to weather-related symptoms, such as a deep low or a big temperature swing, you get one note at 8 pm the evening before. It is a weather forecast, not a health prediction. The alerts are off until you turn them on, and only the conditions you choose are sent. They are free for your first 14 days and part of Vertigo Tracker Pro after that.</p>
+      <h3>How do typhoon alerts work?</h3>
+      <p>You get one alert per typhoon when its Japan Meteorological Agency (JMA) forecast circle, the area where the center is expected to be, is forecast to come within 500 km of your area. The app uses the JMA forecast circle at each JMA forecast time and ignores forecasts issued more than 12 hours ago. It downloads the typhoon list and forecast from JMA and calculates the distance itself; it does not send your location. Check JMA for the latest. It works only in areas covered by the JMA typhoon forecast.</p>
       <h3>Is there an app that records barometric pressure with each vertigo attack?</h3>
       <p>Vertigo Tracker reads your iPhone's built-in barometer at the moment you save a record and keeps that value with it. It also shows the pressure forecast for your area from Apple's weather service, on the same timeline as your attacks. What it shows are tallies of your own entries; it does not claim pressure caused an attack and does not predict attacks.</p>
       <h3>Can I track headaches too?</h3>
       <p>Yes. The first question is headache, dizziness, or both. You can also log the medicine you took and whether it helped.</p>
       <h3>Where are my records stored? Do I need an account?</h3>
-      <p>Records live in a database inside the app on your phone. There is no server and no account. The only thing that leaves the device is a rounded area used to look up the pressure forecast. iPhone only (iOS 16 or later), in English and Japanese.</p>
-      <h3>Is Vertigo Tracker the same app as “Rin: Migraine Tracker”?</h3>
-      <p>No. That is a different app from a different developer. This site is for Vertigo Tracker (App Store ID 6799015322), an app for logging vertigo, dizziness and headache attacks and turning them into a PDF for your doctor.</p>
+      <p>Records live in a database inside the app on your phone. There is no server and no account. The only thing that leaves the device is a rounded area used to look up the pressure forecast. If typhoon alerts are on, the app also downloads the typhoon list and forecast from JMA, without sending your location or records. iPhone only (iOS 16 or later), in English and Japanese.</p>
+      <h3>Does it work on a foldable iPhone?</h3>
+      <p>Yes. When iPhone Duo is open, Home, History and Insights use two side-by-side panes. It also works on the outer screen when closed.</p>
     </div>
     <p class="railnote"><a href="vertigo-app-comparison.html">Vertigo tracker apps compared (October 2026)</a></p>
   </section>
 
   <section class="row">
     <div class="alarm">
-      <p>A journal, not a medical device. It does not diagnose or predict.</p>
+      <p>A journal, not a medical device. It does not diagnose or predict. Alerts describe the weather forecast, not your health.</p>
       <ul>
         <li>New, sudden or severe dizziness needs a doctor, not an app.</li>
-        <li>Dizziness with chest pain, weakness on one side, trouble speaking, double vision or
-            sudden hearing loss is an emergency — seek care immediately.</li>
+        <li>Dizziness with chest pain, weakness on one side, trouble speaking, double vision or sudden hearing loss is an emergency — seek care immediately.</li>
+        <li>For typhoon preparation and evacuation, follow official weather and local government guidance.</li>
       </ul>
     </div>
   </section>
