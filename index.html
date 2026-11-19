@@ -201,7 +201,7 @@
  "name": "Vertigo Tracker",
  "operatingSystem": "iOS",
  "applicationCategory": "MedicalApplication",
- "description": "A vertigo and dizziness diary for iPhone (formerly Rin Sky). Log a spinning, floating or lightheaded attack, or a headache, the moment it happens and turn your records into a PDF for your doctor. Barometric pressure is recorded with each entry from the iPhone's sensor. Optional weather-change alerts send one note at 8 pm the evening before days with weather often linked to weather-related symptoms, such as a big temperature swing or a deep low, and one when a JMA typhoon forecast circle is expected to come near. Alerts describe the weather forecast only; the app does not predict symptoms. Records stay on the device; no account.",
+ "description": "A vertigo and dizziness diary for iPhone (formerly Rin Sky). Log a spinning, floating or lightheaded attack, or a headache, the moment it happens and turn your records into a PDF for your doctor. Barometric pressure is recorded with each entry from the iPhone's sensor. Optional weather-change alerts send one note at 8 pm the evening before days with weather often linked to weather-related symptoms, such as a big temperature swing or a deep low,. Alerts describe the weather forecast only; the app does not predict symptoms. Records stay on the device; no account.",
  "url": "https://nosunosukawa.github.io/dizzylog-site/",
  "installUrl": "https://apps.apple.com/us/app/id6799015322",
  "inLanguage": "en",
@@ -243,14 +243,6 @@
   },
   {
    "@type": "Question",
-   "name": "How do typhoon alerts work?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "You get one alert per typhoon when its Japan Meteorological Agency (JMA) forecast circle, the area where the center is expected to be, is forecast to come within 500 km of your area. The app uses the JMA forecast circle at each JMA forecast time and ignores forecasts issued more than 12 hours ago. It downloads the typhoon list and forecast from JMA and calculates the distance itself; it does not send your location. Check JMA for the latest. It works only in areas covered by the JMA typhoon forecast."
-   }
-  },
-  {
-   "@type": "Question",
    "name": "Is there an app that records barometric pressure with each vertigo attack?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -270,7 +262,7 @@
    "name": "Where are my records stored? Do I need an account?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Records live in a database inside the app on your phone, and their contents are never sent anywhere. There is no account. What leaves the device: a rounded area used to look up the pressure forecast, and usage data not linked to you (screens opened, how often features are used), which you can turn off in Settings. If typhoon alerts are on, the app also downloads the typhoon list and forecast from JMA, without sending your location or records. iPhone only (iOS 16 or later), in English and Japanese."
+    "text": "Records live in a database inside the app on your phone, and their contents are never sent anywhere. There is no account. What leaves the device: a rounded area used to look up the pressure forecast, and, only if you choose \"Send\" when the app asks once, usage data not linked to you (screens opened, how often features are used), which you can change in Settings. iPhone only (iOS 16 or later), in English and Japanese."
    }
   },
   {
@@ -378,53 +370,8 @@
     <p class="tnote">The two in lighter type have weaker evidence. Turn them on only if they fit you.</p>
     <h2>Days often linked to weather-related symptoms, at 8 pm the evening before</h2>
     <p>If tomorrow's forecast matches a condition you chose, you get one note at 8 pm the evening before, with everything in it. It describes the weather forecast only — not how you will feel.</p>
-    <p>The alerts are off until you turn them on. Turning them on selects a deep low, a big temperature swing and typhoons; change them to fit what your own log shows.</p>
+    <p>The alerts are off until you turn them on. Turning them on selects a deep low and a big temperature swing; change them to fit what your own log shows.</p>
     <p class="railnote">The app reads these from the same single forecast download it already makes for pressure. No extra requests.</p>
-  </section>
-
-  <section class="row" id="typhoon">
-    <p class="kicker">Typhoons<span class="new">2.1</span></p>
-    <figure class="fig">
-      <svg viewBox="0 0 560 230" width="560" height="230" role="img"
-           aria-label="A sample figure. Upper right: a dot marked Your area with a dashed 500 km ring around it. From lower left to upper right, a typhoon track with four JMA forecast circles, each larger at later forecast times. The last circle, at 72 hours, reaches the 500 km ring, and that is when the alert is sent.">
-        <g>
-          <rect x="489" y="1" width="50" height="19" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
-          <text x="514" y="15" font-size="12" fill="var(--ink-soft)" text-anchor="middle">Sample</text>
-        </g>
-        <circle cx="400" cy="98" r="78" fill="none" stroke="var(--ink-soft)" stroke-width="1.2" stroke-dasharray="4 5"/>
-        <circle cx="400" cy="98" r="4.5" fill="var(--ink)"/>
-        <text x="412" y="94" font-size="16" fill="var(--ink)">Your area</text>
-        <text x="400" y="194" font-size="15" fill="var(--ink-soft)" text-anchor="middle" class="ax">500 km</text>
-        <path d="M70,206 L150,170 L238,128 L330,78" fill="none" stroke="var(--data)" stroke-width="1.5" stroke-dasharray="2 4"/>
-        <g fill="none" stroke-width="1.6">
-          <circle cx="70" cy="206" r="10" stroke="var(--data)"/>
-          <circle cx="150" cy="170" r="20" stroke="var(--data)"/>
-          <circle cx="238" cy="128" r="32" stroke="var(--data)"/>
-          <circle cx="330" cy="78" r="44" stroke="var(--accent)" stroke-width="2.2"/>
-        </g>
-        <g fill="var(--data)"><circle cx="70" cy="206" r="2.5"/><circle cx="150" cy="170" r="2.5"/><circle cx="238" cy="128" r="2.5"/></g>
-        <circle cx="330" cy="78" r="3" fill="var(--accent)"/>
-        <g font-size="15" fill="var(--ink-soft)" class="ax" text-anchor="middle">
-          <text x="70" y="186">now</text><text x="150" y="140">+24h</text><text x="238" y="88">+48h</text>
-        </g>
-        <text x="330" y="143" font-size="15" fill="var(--accent)" text-anchor="middle" class="ax">+72h</text>
-        <text x="0" y="16" font-size="17" fill="var(--ink-soft)">JMA forecast circles</text>
-      </svg>
-    </figure>
-    <h2>One alert when a forecast circle is expected to come near</h2>
-    <p>You get one alert per typhoon when its Japan Meteorological Agency (JMA) forecast circle — the area where the center is expected to be — is forecast to come within 500 km of your area. The same typhoon is never announced twice.</p>
-    <p>The app uses the forecast circle at each JMA forecast time, and ignores forecasts issued more than 12 hours ago. It downloads the typhoon list and forecast from JMA and calculates the distance itself; it does not send your location. Check JMA for the latest.</p>
-    <figure class="notice">
-      <div class="nbox" role="img" aria-label="A sample notification. Title: Typhoon No. 10: JMA forecast circle near your area. Body: Calculated by this app from the JMA typhoon forecast: at Sep 3, 9:00 AM, the forecast circle (where the center is expected to be) comes within about 120 km of your area. Check JMA for the latest.">
-        <img src="assets/app-icon.png" width="30" height="30" alt="">
-        <div>
-          <p class="nhead"><span>Vertigo Tracker</span><span>Sample</span></p>
-          <b>Typhoon No. 10: JMA forecast circle near your area</b>
-          <p class="nbody">Calculated by this app from the JMA typhoon forecast: at Sep 3, 9:00 AM, the forecast circle (where the center is expected to be) comes within about 120 km of your area. Check JMA for the latest.</p>
-        </div>
-      </div>
-    </figure>
-    <p class="railnote">Source: <a href="https://www.jma.go.jp/bosai/map.html#contents=typhoon" target="_blank" rel="noopener">Japan Meteorological Agency website (typhoon information)</a>. Whether a typhoon comes near is calculated by this app from that information. Available only in areas covered by the JMA typhoon forecast (the western North Pacific and nearby).</p>
   </section>
 
   <section class="row">
@@ -516,7 +463,7 @@
         <tr><td>Recording, the timer, medicines and daily logs</td><td>Doctor-ready PDF and visit prep</td></tr>
         <tr><td>History for the last 3 days (every view for your first 7 days)</td><td>Full history and the monthly summary</td></tr>
         <tr><td>Pressure for the next 24 hours, record reminders, tip cards</td><td>Pressure a week ahead, CSV export</td></tr>
-        <tr><td>Pre-drop, weather change and typhoon alerts (7 days from when you turn them on)</td><td>Alerts that keep going after day 7</td></tr>
+        <tr><td>Pre-drop and weather change alerts (7 days from when you turn them on)</td><td>Alerts that keep going after day 7</td></tr>
       </tbody>
     </table>
     <h2>Recording is free</h2>
@@ -545,7 +492,7 @@
     <p class="kicker">Your data</p>
     <figure class="fig">
       <svg viewBox="0 0 560 150" width="560" height="150" role="img"
-           aria-label="Records live in a database inside the app on the phone. Apart from usage data that can be turned off, the only thing that leaves the device is a rounded area, sent to look up the forecast; the records themselves never leave. With typhoon alerts on, the app also downloads the typhoon list and forecast from JMA, without sending your location.">
+           aria-label="Records live in a database inside the app on the phone. The only things that leave the device are a rounded area, sent to look up the forecast, and, only if you choose Send, usage data not linked to you, sent to the developer's server (Cloudflare). The records themselves never leave.">
         <rect x="1" y="22" width="150" height="106" fill="none" stroke="var(--ink-soft)"
               stroke-width="1.5" rx="12"/>
         <g><circle cx="37" cy="54" r="3.2" fill="var(--accent)"/><circle cx="75" cy="54" r="3.2" fill="var(--accent)"/><circle cx="75" cy="54" r="7" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="113" cy="54" r="3.2" fill="var(--accent)"/><circle cx="113" cy="54" r="7" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="113" cy="54" r="11" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="37" cy="86" r="3.2" fill="var(--accent)"/><circle cx="37" cy="86" r="7" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="75" cy="86" r="3.2" fill="var(--accent)"/></g>
@@ -556,16 +503,16 @@
               stroke-width="1" stroke-dasharray="4 4"/>
         <text x="343" y="57" font-size="12.5" fill="var(--ink-soft)" text-anchor="middle">A rounded area</text>
         <text x="428" y="57" font-size="12" fill="var(--ink-soft)">→ forecast</text>
-        <line x1="176" y1="100" x2="258" y2="100" stroke="var(--ink-soft)" stroke-width="1.5"/>
-        <polygon points="164,100 176,95 176,105" fill="var(--ink-soft)"/>
-        <rect x="268" y="85" width="150" height="30" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
-        <text x="343" y="105" font-size="12.5" fill="var(--ink-soft)" text-anchor="middle">Typhoon forecasts</text>
-        <text x="428" y="105" font-size="12" fill="var(--ink-soft)">← JMA</text>
-        <text x="268" y="138" font-size="11.5" fill="var(--ink-soft)">Download only. Your location is not sent.</text>
+        <line x1="164" y1="100" x2="246" y2="100" stroke="var(--ink-soft)" stroke-width="1.5"/>
+        <polygon points="256,100 244,95 244,105" fill="var(--ink-soft)"/>
+        <rect x="268" y="85" width="150" height="30" fill="none" stroke="var(--ink-soft)" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="343" y="105" font-size="12.5" fill="var(--ink-soft)" text-anchor="middle">Usage data</text>
+        <text x="428" y="105" font-size="12" fill="var(--ink-soft)">→ our server</text>
+        <text x="268" y="138" font-size="11.5" fill="var(--ink-soft)">Only if you choose Send. No record contents.</text>
       </svg>
     </figure>
     <h2>On the device only</h2>
-    <p>No account. Your records never leave the device (only a rounded area and usage data you can turn off do). Only people with typhoon alerts on download typhoon forecasts from JMA.</p>
+    <p>No account. Your records never leave the device (only a rounded area does, and usage data if you choose Send). You choose once, and can change it in Settings.</p>
   </section>
 
   <section class="row" id="faq">
@@ -578,14 +525,12 @@
       <p>Yes. Recording is a few large buttons and nothing is typed. For dizziness you pick the type (spinning, floating, lightheaded or other), how long it lasted and how bad it was, on three steps: mild, moderate, severe. Start the timer when an attack begins and the duration is measured instead of remembered. Details can be added once it is over.</p>
       <h3>What do the weather change alerts tell me?</h3>
       <p>When tomorrow's forecast shows conditions often linked to weather-related symptoms, such as a deep low or a big temperature swing, you get one note at 8 pm the evening before. It is a weather forecast, not a health prediction. The alerts are off until you turn them on, and only the conditions you choose are sent. They are free for your first 7 days and part of Vertigo Tracker Pro after that.</p>
-      <h3>How do typhoon alerts work?</h3>
-      <p>You get one alert per typhoon when its Japan Meteorological Agency (JMA) forecast circle, the area where the center is expected to be, is forecast to come within 500 km of your area. The app uses the JMA forecast circle at each JMA forecast time and ignores forecasts issued more than 12 hours ago. It downloads the typhoon list and forecast from JMA and calculates the distance itself; it does not send your location. Check JMA for the latest. It works only in areas covered by the JMA typhoon forecast.</p>
       <h3>Is there an app that records barometric pressure with each vertigo attack?</h3>
       <p>Vertigo Tracker reads your iPhone's built-in barometer at the moment you save a record and keeps that value with it. It also shows the pressure forecast for your area from Apple's weather service, on the same timeline as your attacks. What it shows are tallies of your own entries; it does not claim pressure caused an attack and does not predict attacks.</p>
       <h3>Can I track headaches too?</h3>
       <p>Yes. The first question is headache, dizziness, or both. You can also log the medicine you took and whether it helped.</p>
       <h3>Where are my records stored? Do I need an account?</h3>
-      <p>Records live in a database inside the app on your phone, and their contents are never sent anywhere. There is no account. What leaves the device: a rounded area used to look up the pressure forecast, and usage data not linked to you (screens opened, how often features are used), which you can turn off in Settings. If typhoon alerts are on, the app also downloads the typhoon list and forecast from JMA, without sending your location or records. iPhone only (iOS 16 or later), in English and Japanese.</p>
+      <p>Records live in a database inside the app on your phone, and their contents are never sent anywhere. There is no account. What leaves the device: a rounded area used to look up the pressure forecast, and, only if you choose "Send" when the app asks once, usage data not linked to you (screens opened, how often features are used), which you can change in Settings. iPhone only (iOS 16 or later), in English and Japanese.</p>
       <h3>Does it work on a foldable iPhone?</h3>
       <p>Yes. When iPhone Duo is open, Home, History and Insights use two side-by-side panes. It also works on the outer screen when closed.</p>
     </div>
@@ -598,7 +543,6 @@
       <ul>
         <li>New, sudden or severe dizziness needs a doctor, not an app.</li>
         <li>Dizziness with chest pain, weakness on one side, trouble speaking, double vision or sudden hearing loss is an emergency — seek care immediately.</li>
-        <li>For typhoon preparation and evacuation, follow official weather and local government guidance.</li>
       </ul>
     </div>
   </section>
