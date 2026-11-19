@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vertigo Tracker — Privacy Policy</title>
-<meta name="description" content="Vertigo Tracker collects nothing. Your records stay on your device. The only outbound request is a rounded location used to look up air pressure.">
+<meta name="description" content="Vertigo Tracker never collects the contents of your records, which stay on your device. What leaves the device: a rounded location to look up air pressure, and usage data not linked to you (can be turned off).">
 <style>
   /* index.html と同じトークン・同じ見開きの組み方。
      本文は法的な文面なので一字も変えていない。変えたのは見た目だけ。 */
@@ -44,6 +44,9 @@
   strong{font-weight:600}
   p{margin:0;max-width:34em}
   p + p{margin-top:12px}
+  section ul{margin:8px 0 0;padding-left:1.3em;max-width:34em}
+  section li + li{margin-top:6px}
+  ul + p{margin-top:12px}
 
   .skip{position:absolute;left:-9999px;top:0}
   .skip:focus{position:static;display:inline-block;margin:10px 20px;padding:10px 14px;
@@ -112,16 +115,20 @@
 
     <header class="page">
       <h1>Vertigo Tracker Privacy Policy</h1>
-      <p class="lead">Vertigo Tracker collects nothing. Your records stay on your device. There is no
-         account, no analytics, no advertising and no server of ours to send anything to.</p>
-      <p class="date">Last updated: October 28, 2026</p>
+      <p class="lead">Vertigo Tracker never collects the contents of your records. They stay on your device.
+         There is no account and no advertising. To improve the app, it sends only usage data
+         (screens opened, how often features are used) to the developer's server, without your
+         name. You can turn this off in Settings.</p>
+      <p class="date">Last updated: November 19, 2026 (usage data added in version 2.1.1)</p>
     </header>
 
     <section>
       <h2>What we collect</h2>
-      <p>Nothing. Vertigo Tracker has no analytics, no crash reporting, no advertising identifiers and
-         no third-party SDKs that gather data. The developer never receives your records, your
-         symptoms, your medication, your device identifiers or your location.</p>
+      <p>From version 2.1.1, only the <a href="#usage">usage data</a> described below. Nothing else.
+         Vertigo Tracker has no third-party analytics, no crash reporting, no advertising identifiers
+         and no third-party SDKs that gather data. The developer never receives the contents of your
+         records (severity, duration, triggers, symptoms, notes), your medication, your device
+         identifiers or your location.</p>
     </section>
 
     <section>
@@ -139,7 +146,7 @@
 
     <section class="flag">
       <h2>Location and air pressure</h2>
-      <p>This is what leaves your device, so it is worth stating precisely (the only other thing is the opt-in typhoon information below).</p>
+      <p>This is what leaves your device, so it is worth stating precisely (the only other things are the usage data and the opt-in typhoon information below).</p>
       <p>To attach the air pressure to an attack, Vertigo Tracker needs to know roughly where you are.
          Location access is <strong>"while using the app" only</strong>, and the coordinate is
          <strong>rounded to a grid of roughly 28 km</strong> before it is used — enough to pick
@@ -168,9 +175,54 @@
       <p>Source: Japan Meteorological Agency website (https://www.jma.go.jp/bosai/map.html#contents=typhoon). Whether a typhoon comes near is calculated by this app from that information.</p>
     </section>
 
+    <section class="flag" id="usage">
+      <h2>Usage data (from version 2.1.1)</h2>
+      <p>To improve the app, Vertigo Tracker sends which screens you open and how often features
+         are used to the developer's server, without your name or any account. It is on by
+         default and you can turn it off at any time.</p>
+      <p><strong>What is sent</strong></p>
+      <ul>
+        <li>Names of the screens you open (picked from a fixed list in the app; nothing you type is sent)</li>
+        <li>Which features you used (for example: created a visit PDF, exported CSV, switched the pressure view to 3 days, turned an alert on or off, opened a tip card)</li>
+        <li>That an entry was logged and its kind (vertigo, headache, both, or "fill in later"), that a symptom-free day was logged, and whether you use vertigo or headache mode</li>
+        <li>How many entries you have (only as a range: 0, 1, 2–4, 5–9, 10–29, 30+) and how many days in a row you have logged</li>
+        <li>Where you opened the plans screen from, which plan you chose (monthly, yearly, one-time), whether you purchased, cancelled or tapped Restore, and whether you are Free or Pro</li>
+        <li>The result of moving your data to a new iPhone, when a rating request was shown, and which settings items you tapped</li>
+        <li>How many days since you started using the app, and the hour of day (0–23 only)</li>
+        <li>App version, iOS, display language (English/Japanese), and a random number created for this installation</li>
+      </ul>
+      <p><strong>No hour of day for these</strong>: "Dizzy now" / "Hurts now", the entry form, the
+         attack timer, warning signs, the show-to-others card, and the screen right after logging.
+         They still carry the day number, so the server can tell <em>the date</em> an entry was
+         logged, but not the time.</p>
+      <p><strong>What is never sent</strong>: the contents of your records (severity, duration,
+         triggers, symptoms, notes), the time of an attack, medicine names and doses taken, daily
+         logs and look-back answers, your visit date and questions for the doctor, your area or
+         location, device identifiers (such as the advertising ID), your name, email or Apple
+         Account. Both the app and the server hold the list of allowed items; anything outside it
+         is dropped by the app and refused by the server.</p>
+      <p><strong>Random number</strong>: created inside the app, not derived from anything that
+         identifies you or your device. "Delete all data" also deletes it; a new one is created
+         afterwards and is not connected to the old one.</p>
+      <p><strong>Where and how long</strong>: stored on Cloudflare (Workers and D1). The developer
+         does not read or store IP addresses or request headers (Cloudflare handles the IP address
+         in order to deliver the request). The data is currently kept without a set time limit.
+         Because the developer has no way to tell whose data is whose, we cannot look up or delete
+         one person's data.</p>
+      <p><strong>Purpose</strong>: only to learn which features are used, whether people keep using
+         the app, and where they stop, so we can improve it. No advertising, no tracking, never
+         shared with or sold to third parties, never combined with data from other apps or
+         websites.</p>
+      <p><strong>How to turn it off</strong>: "Log &amp; settings" tab &gt; "More" &gt; "Send usage
+         data" &gt; off. Sending stops immediately and anything not yet sent is deleted from your
+         device. Data sent before you turned it off stays on the server.</p>
+      <p>On the App Store, App Privacy lists: Usage Data – Product Interaction, not linked to you,
+         not used for tracking, purpose: Analytics.</p>
+    </section>
+
     <section>
       <h2>Health data</h2>
-      <p>Vertigo Tracker does not read from or write to Apple Health. What you record here stays inside
+      <p>Vertigo Tracker does not read from or write to Apple Health. The contents of what you record here stay inside
          this app.</p>
     </section>
 
@@ -178,13 +230,15 @@
       <h2>Purchases</h2>
       <p>Pro purchases (monthly and yearly subscriptions, and the one-time unlock) are processed by
          Apple through the App Store. Vertigo Tracker only asks Apple whether this Apple ID owns Pro. Payment details are handled by Apple and are
-         never visible to the app or the developer.</p>
+         never visible to the app or the developer. While usage data is on, the plan you chose and
+         whether you purchased or cancelled reach the developer (see Usage data above).</p>
     </section>
 
     <section>
       <h2>Notifications</h2>
       <p>Reminders are scheduled locally on your device. Vertigo Tracker has no push server and no push
-         token — nothing about your reminders leaves your iPhone.</p>
+         token — the content and schedule of your reminders never leave your iPhone (usage data
+         only records that an alert was turned on or off).</p>
     </section>
 
     <section>
@@ -205,8 +259,9 @@
 
     <section>
       <h2>Children</h2>
-      <p>Vertigo Tracker is a general-audience journaling app rated 4+. It does not knowingly collect any
-         information from anyone, including children.</p>
+      <p>Vertigo Tracker is a general-audience journaling app rated 4+. It does not collect names, contact details or
+         anything else that identifies anyone, including children, and does not ask for age. Usage
+         data is described above and can be turned off.</p>
     </section>
 
     <section class="flag">
@@ -219,7 +274,7 @@
 
     <section>
       <h2>This website</h2>
-      <p>This website (not the app) uses Cloudflare Web Analytics to count visits. It sets no cookies and collects no personally identifiable information. The app itself still sends nothing.</p>
+      <p>This website (not the app) uses Cloudflare Web Analytics to count visits. It sets no cookies and collects no personally identifiable information. The only thing the app itself sends is the usage data described above.</p>
     </section>
 
     <section>
