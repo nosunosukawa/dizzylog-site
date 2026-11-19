@@ -15,7 +15,7 @@ App Store name: "Vertigo Tracker" (US) / 「めまい手帳 - 頭痛・気圧の
 - Five tip cards on weather-related symptoms, with sources; they do not make claims of certainty
 - Alerts (before a pressure drop, weather changes, typhoons) are free for the first 7 days, then a Vertigo Tracker Pro feature
 - Doctor PDF for the last 30 days, 90 days or all time (a Vertigo Tracker Pro feature; a sample is always viewable); CSV export
-- Records stay in a database on the device. No server, no account. The only thing that leaves the device is a rounded area used to look up the pressure forecast; with typhoon alerts on, the app also downloads typhoon forecasts from JMA without sending location
+- Records stay in a database on the device and their contents are never sent. No account. What leaves the device: a rounded area used to look up the pressure forecast, and (from version 2.1.1) usage data not linked to the user (screens opened, feature counts; can be turned off in Settings); with typhoon alerts on, the app also downloads typhoon forecasts from JMA without sending location
 
 ## Who it is for
 
