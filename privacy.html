@@ -124,7 +124,8 @@
 
     <section>
       <h2>What we collect</h2>
-      <p>From version 2.1.1, only the <a href="#usage">usage data</a> described below, and only if you choose to send it. Nothing else.
+      <p>From version 2.1.1, only the <a href="#usage">usage data</a> described below, and only if you choose to send it. Nothing else is sent anywhere.
+         (The app also downloads typhoon information from JMA when you turn that alert on; nothing about you is sent with it. See <a href="#typhoon">below</a>.)
          Vertigo Tracker has no third-party analytics, no crash reporting, no advertising identifiers
          and no third-party SDKs that gather data. The developer never receives the contents of your
          records (severity, duration, triggers, symptoms, notes), your medication, your device
@@ -146,7 +147,7 @@
 
     <section class="flag">
       <h2>Location and air pressure</h2>
-      <p>This is what leaves your device, so it is worth stating precisely (the only other thing is the usage data below, and only if you choose to send it).</p>
+      <p>This is what leaves your device, so it is worth stating precisely (the only other things are the usage data below, which is sent only if you choose, and the typhoon information, which is only downloaded and only while typhoon alerts are on).</p>
       <p>To attach the air pressure to an attack, Vertigo Tracker needs to know roughly where you are.
          Location access is <strong>"while using the app" only</strong>, and the coordinate is
          <strong>rounded to a grid of roughly 28 km</strong> before it is used — enough to pick
@@ -159,6 +160,23 @@
       <p>The same request also returns the temperature and humidity forecast. The "weather change
          alerts" (such as big temperature swings) are worked out from it on your device. Nothing
          extra is sent.</p>
+    </section>
+
+    <section class="flag" id="typhoon">
+      <h2>Typhoon information (Japan Meteorological Agency)</h2>
+      <p>Only while the weather change alerts and the typhoon alert are on (weather change alerts are
+         off by default; the typhoon alert can be switched off separately), and your forecast area
+         is in the JMA typhoon forecast region (the western North Pacific and around it), the app
+         downloads the list of current typhoons and the forecast for each from the Japan
+         Meteorological Agency (JMA) website. After a successful download it waits 6 hours; after
+         a failure it retries after 1 to 6 hours.</p>
+      <p><strong>No location and no records are sent to JMA.</strong> Everyone receives the same
+         files, and the distance between JMA's forecast circle and your area is calculated on your
+         device. As with any download, JMA's servers may log that a request was made and the IP
+         address it came from. See JMA's website for its privacy policy.</p>
+      <p>Source: Japan Meteorological Agency website (https://www.jma.go.jp/bosai/map.html#contents=typhoon).
+         The alert is a comparison between the typhoon information published by JMA and the position
+         of your area. It is not this app's own typhoon forecast.</p>
     </section>
 
     <section class="flag" id="usage">
